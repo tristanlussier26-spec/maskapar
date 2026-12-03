@@ -1,0 +1,49 @@
+# maskapar : installe ou met a jour le show, copie les fixtures et ouvre QLC+.
+# Usage (PowerShell) :  irm https://raw.githubusercontent.com/tristanlussier26-spec/maskapar/main/install.ps1 | iex
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$dest = Join-Path $HOME 'Documents\maskapar'
+$zip  = Join-Path $env:TEMP 'maskapar.zip'
+$tmp  = Join-Path $env:TEMP 'maskapar-extract'
+
+Write-Host '> Telechargement de maskapar...' -ForegroundColor Cyan
+Invoke-WebRequest 'https://github.com/tristanlussier26-spec/maskapar/archive/refs/heads/main.zip' -OutFile $zip
+if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
+Expand-Archive $zip -DestinationPath $tmp -Force
+New-Item -ItemType Directory -Force $dest | Out-Null
+Copy-Item (Join-Path $tmp 'maskapar-main\*') $dest -Recurse -Force
+Remove-Item $zip, $tmp -Recurse -Force
+Write-Host "  OK : $dest"
+
+Write-Host '> Copie des fixtures dans QLC+...' -ForegroundColor Cyan
+$fx = Join-Path $HOME 'QLC+\Fixtures'
+New-Item -ItemType Directory -Force $fx | Out-Null
+Copy-Item (Join-Path $dest 'fixtures\*.qxf') $fx -Force
+Write-Host "  OK : $fx"
+
+Write-Host '> Recherche de QLC+...' -ForegroundColor Cyan
+$candidats = @(
+  "$env:SystemDrive\QLC+\qlcplus.exe",
+  "$env:ProgramFiles\QLC+\qlcplus.exe",
+  "${env:ProgramFiles(x86)}\QLC+\qlcplus.exe",
+  "$env:SystemDrive\QLC+5\qlcplus-qml.exe"
+)
+$qlc = $candidats | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+if (-not $qlc) {
+  $cmd = Get-Command qlcplus.exe -ErrorAction SilentlyContinue
+  if ($cmd) { $qlc = $cmd.Source }
+}
+
+$show = Join-Path $dest 'show\Show-PAR.qxw'
+if ($qlc) {
+  Get-Process qlcplus -ErrorAction SilentlyContinue | Stop-Process -Force
+  Write-Host "  OK : $qlc" -ForegroundColor Green
+  Start-Process $qlc -ArgumentList @('-o', "`"$show`"")
+  Write-Host '> Show ouvert. Va dans Inputs/Outputs et coche ta sortie DMX.' -ForegroundColor Green
+} else {
+  Write-Host '  QLC+ est pas installe sur ce PC.' -ForegroundColor Yellow
+  Write-Host '  Installe QLC+ 4 (Windows) a partir de la page qui va s''ouvrir, puis relance la meme commande.' -ForegroundColor Yellow
+  Start-Process 'https://www.qlcplus.org/download'
+}

@@ -33,7 +33,17 @@ Ordre des canaux supposé, à vérifier dans le manuel :
 - MOSFiATA : Dimmer, R, G, B, Strobe, Fonction, Vitesse
 - U`King : Dimmer, R, G, B, Blanc, Strobe, Fonction, Vitesse
 
-## Installation dans QLC+ (Windows)
+## Installation en une commande (Windows)
+
+Dans PowerShell :
+
+```powershell
+irm https://raw.githubusercontent.com/tristanlussier26-spec/maskapar/main/install.ps1 | iex
+```
+
+Télécharge ou met à jour le show dans `Documents\maskapar`, copie les fixtures dans QLC+ et ouvre le show. Si QLC+ est pas installé, la page de téléchargement s'ouvre : installe-le et relance la même commande.
+
+## Installation à la main (Windows)
 
 1. Copier `fixtures/*.qxf` dans `C:\Users\<toi>\QLC+\Fixtures`, puis redémarrer QLC+.
 2. Ouvrir `show/Show-PAR.qxw`.
