@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch DMX - PAR</title>
+<style>
+/* VOICE: fiche de régie, claire et directe
+   IDEA: la feuille de patch scotchée sur la console
+   PICTURE: le plan de salle, chaque PAR touchable
+   COLOUR and TYPE: blanc, encre, vert MOSFiATA, mauve U`King, rouge pour enlevé; Inter Tight + Inter
+   LAYOUT: plan en haut, liste en dessous, boutons collants en bas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16191c,#eef0f2);--mut:light-dark(#6b7280,#9aa1ab);--line:light-dark(#e3e6ea,#2a2e33);--card:light-dark(#f5f6f8,#1b1e22);--red:#e8251a;--grn:#1e9e4a;--pur:#8e44ad;--gry:#8a8f99;--drk:light-dark(#1d2129,#cfd3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font:600 clamp(26px,5vw,40px)/1.05 "Inter Tight",Inter,system-ui,sans-serif;margin:0;text-wrap:balance}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px);max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
+.sub{color:var(--mut);margin:6px 0 0;font-size:15px}
+.stat{display:flex;gap:18px;font-size:14px;color:var(--mut)}
+.stat b{display:block;font:600 28px/1 "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.stat .off b{color:var(--red)}
+.plan{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.plan svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.fx{cursor:pointer}.fx:focus{outline:none}.fx:focus-visible .ring{stroke:var(--ink);stroke-width:3}
+.fx.off .dot{fill:var(--card)!important;stroke:var(--red);stroke-width:2.5;stroke-dasharray:4 3}
+.fx.off .num{fill:var(--red)}.fx.off .x{display:inline}.x{display:none}
+.fx.off .arw{opacity:.25}
+.hint{font-size:14px;color:var(--mut);margin:10px 2px 0}
+</style>
+<section class="band">
+  <div class="top">
+    <div>
+      <h1>Patch DMX — PAR</h1>
+      <p class="sub">Touche un PAR que t'as enlevé pour le barrer. Les adresses bougent jamais.</p>
+    </div>
+    <div class="stat"><div><b id="nOn">0</b>en place</div><div class="off"><b id="nOff">0</b>enlevés</div></div>
+  </div>
+  <div class="plan"><svg id="plan" viewBox="0 0 600 560" role="img" aria-label="Plan de salle avec les PAR et leurs adresses"></svg></div>
+  <p class="hint">Vu du plafond, la scène est en haut et la gauche et la droite sont vues du public. Le chiffre dans le rond, c'est l'adresse DMX.</p>
+</section>
+
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.row:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.adr{flex:none;width:48px;height:40px;border-radius:9px;display:grid;place-items:center;font:600 17px "Inter Tight",Inter,sans-serif;color:#fff}
+.row .nm{flex:1;line-height:1.25}.row .nm small{display:block;color:var(--mut);font-size:13px}
+.tag{flex:none;font-size:13px;padding:3px 9px;border-radius:20px;background:var(--card);color:var(--mut)}
+.row.off{opacity:.75}.row.off .nm span{text-decoration:line-through}.row.off .tag{background:var(--red);color:#fff}
+.row.off .adr{background:transparent!important;color:var(--red);border:2px dashed var(--red)}
+h2{font:600 20px "Inter Tight",Inter,sans-serif;margin:0 0 12px}
+</style>
+<section class="band" style="padding-top:0">
+  <h2>Toutes les fixtures</h2>
+  <div class="list" id="list"></div>
+</section>
+
+<style>
+.bar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.bar button{min-height:46px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.bar button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1}
+.bar button:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
+#msg{width:100%;font-size:14px;color:var(--mut);min-height:1.2em}
+#out{display:none;width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+</style>
+<div class="bar">
+  <button class="main" id="copy">Copier pour Claude</button>
+  <button id="undo">Annuler</button>
+  <button id="all">Tout remettre</button>
+  <div id="msg" role="status"></div>
+  <textarea id="out" readonly aria-label="Texte à copier"></textarea>
+</div>
+
+<script>
+{
+const C={mos:'var(--grn)',uk:'var(--pur)',dip:'var(--gry)',lek:'var(--drk)'};
+const T={mos:'MOSFiATA 7CH',uk:"U`King 8CH",dip:'PAR DIP',lek:'Leko (DMX-4)'};
+const FX=[
+ {id:'s1',a:1,n:'Scène 1 (gauche)',k:'mos',x:110,y:95,d:'d'},
+ {id:'s2',a:11,n:'Scène 2',k:'mos',x:230,y:95,d:'d'},
+ {id:'s3',a:21,n:'Scène 3',k:'mos',x:350,y:95,d:'d'},
+ {id:'s4',a:31,n:'Scène 4 (droite)',k:'mos',x:470,y:95,d:'d'},
+ {id:'pub',a:131,n:'Vers le public',k:'mos',x:290,y:185,d:'d'},
+ {id:'ca',a:41,n:'Colonne avant',k:'mos',x:195,y:310,d:'r'},
+ {id:'cf',a:51,n:'Colonne fond',k:'mos',x:195,y:470,d:'r'},
+ {id:'ma',a:61,n:'Mezzanine avant',k:'mos',x:85,y:320,d:'r'},
+ {id:'mf',a:71,n:'Mezzanine fond',k:'mos',x:85,y:460,d:'r'},
+ {id:'ua',a:81,n:'Salle avant (mur droit)',k:'uk',x:390,y:290,d:'l'},
+ {id:'uf',a:91,n:'Salle fond (mur droit)',k:'uk',x:390,y:500,d:'l'},
+ {id:'dip',a:101,n:'Couloir',k:'dip',x:515,y:300,d:'d'},
+ {id:'l1',a:121,n:'Leko FOH 1',k:'lek',x:245,y:410,d:'u',ch:'ch. 121'},
+ {id:'l2',a:122,n:'Leko FOH 2',k:'lek',x:305,y:410,d:'u',ch:'ch. 122'},
+ {id:'l3',a:123,n:'Leko FOH 3',k:'lek',x:365,y:410,d:'u',ch:'ch. 123'}
+];
+const KEY='patch-par-v1';
+let off=new Set(),hist=[];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))off=new Set(s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...off]))}catch(e){}};
+const svg=document.getElementById('plan'),list=document.getElementById('list');
+const zone=(x,y,w,h,l,f,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:${f};stroke:${s}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+20}" text-anchor="middle" font-weight="700" font-size="14" fill="${s}">${l}</text>`;
+const arrow=(f)=>{const v={d:[0,1],u:[0,-1],r:[1,0],l:[-1,0]}[f.d],L=34,tx=f.x+v[0]*L,ty=f.y+v[1]*L,px=-v[1],py=v[0];
+ return `<g class="arw"><line x1="${f.x}" y1="${f.y}" x2="${tx-v[0]*6}" y2="${ty-v[1]*6}" style="stroke:${C[f.k]}" stroke-width="3" stroke-linecap="round"/><polygon points="${tx},${ty} ${tx-v[0]*9+px*6},${ty-v[1]*9+py*6} ${tx-v[0]*9-px*6},${ty-v[1]*9-py*6}" style="fill:${C[f.k]}"/></g>`};
+function drawPlan(){
+ let h=zone(40,30,520,190,'SCÈNE','light-dark(#f3e3c7,#3a2f1c)','#b98a3e')
+  +`<text x="470" y="210" text-anchor="middle" font-size="11" fill="#b98a3e">bord de scène</text>`
+  +zone(40,240,100,300,'MEZZANINE','light-dark(#e3f1e4,#1b2d1e)','#4f9a5a')
+  +zone(150,240,300,300,'PUBLIC','light-dark(#dde7f7,#1a2536)','#6d8fc4')
+  +zone(465,240,95,300,'COULOIR','light-dark(#eeeeee,#26292d)','#888888');
+ for(const f of FX){
+  const o=off.has(f.id),lab=f.k==='lek'?String(f.a-120):String(f.a),ly=f.d==='d'?f.y-24:f.y+30;
+  h+=`<g class="fx${o?' off':''}" data-id="${f.id}" tabindex="0" role="button" aria-pressed="${o}" aria-label="${f.n}, adresse ${f.a}${o?', enlevé':''}">`
+   +arrow(f)+`<circle class="dot ring" cx="${f.x}" cy="${f.y}" r="17" style="fill:${C[f.k]}"/>`
+   +`<text class="num" x="${f.x}" y="${f.y+5}" text-anchor="middle" font-size="${lab.length>2?12:14}" font-weight="700" fill="#fff">${f.k==='lek'?'L'+lab:lab}</text>`
+   +`<g class="x" style="stroke:var(--red)" stroke-width="3" stroke-linecap="round"><line x1="${f.x-13}" y1="${f.y-13}" x2="${f.x+13}" y2="${f.y+13}"/><line x1="${f.x+13}" y1="${f.y-13}" x2="${f.x-13}" y2="${f.y+13}"/></g>`
+   +`<text x="${f.x}" y="${ly}" text-anchor="middle" font-size="11" style="fill:var(--ink)">${f.k==='lek'?'':f.n.replace(' (gauche)','').replace(' (droite)','').replace(' (mur droit)','')}</text></g>`;
+ }
+ h+=`<text x="305" y="450" text-anchor="middle" font-size="11" style="fill:var(--mut)">Lekos FOH · DMX-4 adr. 121 · max 70 %</text>`;
+ svg.innerHTML=h;
+}
+function drawList(){
+ list.innerHTML=FX.map(f=>{const o=off.has(f.id);return `<button class="row${o?' off':''}" data-id="${f.id}" aria-pressed="${o}">
+  <span class="adr" style="background:${C[f.k]}">${f.a}</span>
+  <span class="nm"><span>${f.n}</span><small>${T[f.k]}${f.ch?' · '+f.ch:''}</small></span>
+  <span class="tag">${o?'Enlevé':'En place'}</span></button>`}).join('');
+ document.getElementById('nOn').textContent=FX.length-off.size;
+ document.getElementById('nOff').textContent=off.size;
+}
+const render=()=>{drawPlan();drawList()};
+function toggle(id){hist.push([...off]);if(hist.length>50)hist.shift();off.has(id)?off.delete(id):off.add(id);save();render();
+ const f=FX.find(z=>z.id===id);say(`${f.n} (adr. ${f.a}) : ${off.has(id)?'enlevé':'remis'}`)}
+const say=t=>document.getElementById('msg').textContent=t;
+svg.addEventListener('click',e=>{const g=e.target.closest('.fx');if(g)toggle(g.dataset.id)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.fx');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(g.dataset.id);requestAnimationFrame(()=>svg.querySelector(`[data-id="${g.dataset.id}"]`)?.focus())}});
+list.addEventListener('click',e=>{const b=e.target.closest('.row');if(b)toggle(b.dataset.id)});
+document.getElementById('undo').onclick=()=>{if(!hist.length){say('Rien à annuler');return}off=new Set(hist.pop());save();render();say('Annulé')};
+document.getElementById('all').onclick=()=>{hist.push([...off]);off.clear();save();render();say('Tout est remis en place')};
+document.getElementById('copy').onclick=async()=>{
+ const gone=FX.filter(f=>off.has(f.id)),kept=FX.filter(f=>!off.has(f.id));
+ const t=['Patch DMX - PAR (adresses inchangées)','',
+  'ENLEVÉS ('+gone.length+') :',...(gone.length?gone.map(f=>`- ${f.a} ${f.n} (${T[f.k]})`):['- aucun']),'',
+  'EN PLACE ('+kept.length+') :',...kept.map(f=>`- ${f.a} ${f.n} (${T[f.k]})`),'',
+  'Enlève ceux-là du fichier QLC+ et du PDF sans changer les adresses des autres.'].join('\n');
+ const out=document.getElementById('out');
+ try{await navigator.clipboard.writeText(t);out.style.display='none';say('Copié ! Colle-le dans le chat avec Claude.')}
+ catch(e){out.value=t;out.style.display='block';out.focus();out.select();say('Copie bloquée : sélectionne le texte en dessous et copie-le.')}
+};
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace xmlns="http://www.qlcplus.org/Workspace" CurrentWindow="VirtualConsole">
+ <Creator>
+  <Name>Q Light Controller Plus</Name>
+  <Version>4.13.1</Version>
+  <Author>Tristan</Author>
+ </Creator>
+ <Engine>
+  <InputOutputMap>
+   <Universe Name="Universe 1" ID="0"/>
+  </InputOutputMap>
+  <Fixture>
+   <Manufacturer>MOSFiATA</Manufacturer>
+   <Model>PAR 36 LED RGB</Model>
+   <Mode>7 Channel</Mode>
+   <ID>0</ID>
+   <Name>Scène 1 (G)</Name>
+   <Universe>0</Universe>
+   <Address>0</Address>
+   <Channels>7</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>MOSFiATA</Manufacturer>
+   <Model>PAR 36 LED RGB</Model>
+   <Mode>7 Channel</Mode>
+   <ID>1</ID>
+   <Name>Scène 2</Name>
+   <Universe>0</Universe>
+   <Address>10</Address>
+   <Channels>7</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>MOSFiATA</Manufacturer>
+   <Model>PAR 36 LED RGB</Model>
+   <Mode>7 Channel</Mode>
+   <ID>2</ID>
+   <Name>Scène 3</Name>
+   <Universe>0</Universe>
+   <Address>20</Address>
+   <Channels>7</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>MOSFiATA</Manufacturer>
+   <Model>PAR 36 LED RGB</Model>
+   <Mode>7 Channel</Mode>
+   <ID>4</ID>
+   <Name>Colonne avant</Name>
+   <Universe>0</Universe>
+   <Address>40</Address>
+   <Channels>7</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>MOSFiATA</Manufacturer>
+   <Model>PAR 36 LED RGB</Model>
+   <Mode>7 Channel</Mode>
+   <ID>5</ID>
+   <Name>Colonne fond</Name>
+   <Universe>0</Universe>
+   <Address>50</Address>
+   <Channels>7</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>MOSFiATA</Manufacturer>
+   <Model>PAR 36 LED RGB</Model>
+   <Mode>7 Channel</Mode>
+   <ID>6</ID>
+   <Name>Mezz avant</Name>
+   <Universe>0</Universe>
+   <Address>60</Address>
+   <Channels>7</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>UKing</Manufacturer>
+   <Model>PAR 18x10W RGBW</Model>
+   <Mode>8 Channel</Mode>
+   <ID>8</ID>
+   <Name>Salle avant</Name>
+   <Universe>0</Universe>
+   <Address>80</Address>
+   <Channels>8</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>UKing</Manufacturer>
+   <Model>PAR 18x10W RGBW</Model>
+   <Mode>8 Channel</Mode>
+   <ID>9</ID>
+   <Name>Salle fond</Name>
+   <Universe>0</Universe>
+   <Address>90</Address>
+   <Channels>8</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>Generic</Manufacturer>
+   <Model>Generic</Model>
+   <Mode>3 Channel</Mode>
+   <ID>10</ID>
+   <Name>Lekos FOH</Name>
+   <Universe>0</Universe>
+   <Address>120</Address>
+   <Channels>3</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>MOSFiATA</Manufacturer>
+   <Model>PAR 36 LED RGB</Model>
+   <Mode>7 Channel</Mode>
+   <ID>11</ID>
+   <Name>Vers public</Name>
+   <Universe>0</Universe>
+   <Address>130</Address>
+   <Channels>7</Channels>
+  </Fixture>
+  <FixtureGroup ID="0">
+   <Name>Plan MOSFiATA</Name>
+   <Size X="3" Y="3"/>
+   <Head X="0" Y="0" Fixture="0">0</Head>
+   <Head X="1" Y="0" Fixture="1">0</Head>
+   <Head X="2" Y="0" Fixture="2">0</Head>
+   <Head X="0" Y="1" Fixture="6">0</Head>
+   <Head X="1" Y="1" Fixture="4">0</Head>
+   <Head X="0" Y="2" Fixture="5">0</Head>
+  </FixtureGroup>
+  <FixtureGroup ID="1">
+   <Name>Scène</Name>
+   <Size X="3" Y="1"/>
+   <Head X="0" Y="0" Fixture="0">0</Head>
+   <Head X="1" Y="0" Fixture="1">0</Head>
+   <Head X="2" Y="0" Fixture="2">0</Head>
+  </FixtureGroup>
+  <FixtureGroup ID="2">
+   <Name>Colonnes</Name>
+   <Size X="1" Y="2"/>
+   <Head X="0" Y="0" Fixture="4">0</Head>
+   <Head X="0" Y="1" Fixture="5">0</Head>
+  </FixtureGroup>
+  <FixtureGroup ID="3">
+   <Name>Mezzanine</Name>
+   <Size X="1" Y="1"/>
+   <Head X="0" Y="0" Fixture="6">0</Head>
+  </FixtureGroup>
+  <FixtureGroup ID="4">
+   <Name>Côté gauche</Name>
+   <Size X="2" Y="2"/>
+   <Head X="0" Y="0" Fixture="6">0</Head>
+   <Head X="1" Y="0" Fixture="4">0</Head>
+   <Head X="0" Y="1" Fixture="5">0</Head>
+  </FixtureGroup>
+  <FixtureGroup ID="5">
+   <Name>Salle (ambiance)</Name>
+   <Size X="1" Y="2"/>
+   <Head X="0" Y="0" Fixture="8">0</Head>
+   <Head X="0" Y="1" Fixture="9">0</Head>
+  </FixtureGroup>
+  <FixtureGroup ID="6">
+   <Name>Vers public</Name>
+   <Size X="1" Y="1"/>
+   <Head X="0" Y="0" Fixture="11">0</Head>
+  </FixtureGroup>
+  <Function ID="0" Type="Scene" Name="Scène - Rouge">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">1,255,2,0,3,0</FixtureVal>
+   <FixtureVal ID="1">1,255,2,0,3,0</FixtureVal>
+   <FixtureVal ID="2">1,255,2,0,3,0</FixtureVal>
+   <FixtureVal ID="4">1,255,2,0,3,0</FixtureVal>
+   <FixtureVal ID="5">1,255,2,0,3,0</FixtureVal>
+   <FixtureVal ID="6">1,255,2,0,3,0</FixtureVal>
+  </Function>
+  <Function ID="1" Type="Scene" Name="Scène - Vert">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">1,0,2,255,3,0</FixtureVal>
+   <FixtureVal ID="1">1,0,2,255,3,0</FixtureVal>
+   <FixtureVal ID="2">1,0,2,255,3,0</FixtureVal>
+   <FixtureVal ID="4">1,0,2,255,3,0</FixtureVal>
+   <FixtureVal ID="5">1,0,2,255,3,0</FixtureVal>
+   <FixtureVal ID="6">1,0,2,255,3,0</FixtureVal>
+  </Function>
+  <Function ID="2" Type="Scene" Name="Scène - Bleu">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">1,0,2,0,3,255</FixtureVal>
+   <FixtureVal ID="1">1,0,2,0,3,255</FixtureVal>
+   <FixtureVal ID="2">1,0,2,0,3,255</FixtureVal>
+   <FixtureVal ID="4">1,0,2,0,3,255</FixtureVal>
+   <FixtureVal ID="5">1,0,2,0,3,255</FixtureVal>
+   <FixtureVal ID="6">1,0,2,0,3,255</FixtureVal>
+  </Function>
+  <Function ID="3" Type="Scene" Name="Scène - Ambre">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">1,255,2,110,3,0</FixtureVal>
+   <FixtureVal ID="1">1,255,2,110,3,0</FixtureVal>
+   <FixtureVal ID="2">1,255,2,110,3,0</FixtureVal>
+   <FixtureVal ID="4">1,255,2,110,3,0</FixtureVal>
+   <FixtureVal ID="5">1,255,2,110,3,0</FixtureVal>
+   <FixtureVal ID="6">1,255,2,110,3,0</FixtureVal>
+  </Function>
+  <Function ID="4" Type="Scene" Name="Scène - Magenta">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">1,255,2,0,3,180</FixtureVal>
+   <FixtureVal ID="1">1,255,2,0,3,180</FixtureVal>
+   <FixtureVal ID="2">1,255,2,0,3,180</FixtureVal>
+   <FixtureVal ID="4">1,255,2,0,3,180</FixtureVal>
+   <FixtureVal ID="5">1,255,2,0,3,180</FixtureVal>
+   <FixtureVal ID="6">1,255,2,0,3,180</FixtureVal>
+  </Function>
+  <Function ID="5" Type="Scene" Name="Scène - Cyan">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">1,0,2,220,3,255</FixtureVal>
+   <FixtureVal ID="1">1,0,2,220,3,255</FixtureVal>
+   <FixtureVal ID="2">1,0,2,220,3,255</FixtureVal>
+   <FixtureVal ID="4">1,0,2,220,3,255</FixtureVal>
+   <FixtureVal ID="5">1,0,2,220,3,255</FixtureVal>
+   <FixtureVal ID="6">1,0,2,220,3,255</FixtureVal>
+  </Function>
+  <Function ID="6" Type="Scene" Name="Scène - Blanc">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">1,255,2,255,3,255</FixtureVal>
+   <FixtureVal ID="1">1,255,2,255,3,255</FixtureVal>
+   <FixtureVal ID="2">1,255,2,255,3,255</FixtureVal>
+   <FixtureVal ID="4">1,255,2,255,3,255</FixtureVal>
+   <FixtureVal ID="5">1,255,2,255,3,255</FixtureVal>
+   <FixtureVal ID="6">1,255,2,255,3,255</FixtureVal>
+  </Function>
+  <Function ID="7" Type="Scene" Name="Scène - Mauve">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">1,130,2,0,3,255</FixtureVal>
+   <FixtureVal ID="1">1,130,2,0,3,255</FixtureVal>
+   <FixtureVal ID="2">1,130,2,0,3,255</FixtureVal>
+   <FixtureVal ID="4">1,130,2,0,3,255</FixtureVal>
+   <FixtureVal ID="5">1,130,2,0,3,255</FixtureVal>
+   <FixtureVal ID="6">1,130,2,0,3,255</FixtureVal>
+  </Function>
+  <Function ID="8" Type="Scene" Name="Scène blanc / Côté rouge">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">1,255,2,255,3,255</FixtureVal>
+   <FixtureVal ID="1">1,255,2,255,3,255</FixtureVal>
+   <FixtureVal ID="2">1,255,2,255,3,255</FixtureVal>
+   <FixtureVal ID="4">1,255,2,0,3,0</FixtureVal>
+   <FixtureVal ID="5">1,255,2,0,3,0</FixtureVal>
+   <FixtureVal ID="6">1,255,2,0,3,0</FixtureVal>
+  </Function>
+  <Function ID="9" Type="Scene" Name="_scene 0">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,255</FixtureVal>
+  </Function>
+  <Function ID="10" Type="Scene" Name="_scene 1">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="1">0,255</FixtureVal>
+  </Function>
+  <Function ID="11" Type="Scene" Name="_scene 2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="2">0,255</FixtureVal>
+  </Function>
+  <Function ID="12" Type="Chaser" Name="Chase - Scène G>D">
+   <Speed FadeIn="0" FadeOut="0" Duration="250"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
+   <Step Number="0" FadeIn="0" Hold="0" FadeOut="0">9</Step>
+   <Step Number="1" FadeIn="0" Hold="0" FadeOut="0">10</Step>
+   <Step Number="2" FadeIn="0" Hold="0" FadeOut="0">11</Step>
+  </Function>
+  <Function ID="13" Type="Scene" Name="_v1">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,255</FixtureVal>
+   <FixtureVal ID="1">0,255</FixtureVal>
+   <FixtureVal ID="2">0,255</FixtureVal>
+  </Function>
+  <Function ID="14" Type="Scene" Name="_v2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="4">0,255</FixtureVal>
+   <FixtureVal ID="6">0,255</FixtureVal>
+  </Function>
+  <Function ID="15" Type="Scene" Name="_v3">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="5">0,255</FixtureVal>
+  </Function>
+  <Function ID="16" Type="Chaser" Name="Chase - Vague vers le fond">
+   <Speed FadeIn="0" FadeOut="0" Duration="400"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
+   <Step Number="0" FadeIn="0" Hold="0" FadeOut="0">13</Step>
+   <Step Number="1" FadeIn="0" Hold="0" FadeOut="0">14</Step>
+   <Step Number="2" FadeIn="0" Hold="0" FadeOut="0">15</Step>
+  </Function>
+  <Function ID="17" Type="Scene" Name="_impairs">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,255</FixtureVal>
+   <FixtureVal ID="2">0,255</FixtureVal>
+  </Function>
+  <Function ID="18" Type="Scene" Name="_pairs">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="1">0,255</FixtureVal>
+  </Function>
+  <Function ID="19" Type="Chaser" Name="Chase - Alterne scène">
+   <Speed FadeIn="0" FadeOut="0" Duration="300"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
+   <Step Number="0" FadeIn="0" Hold="0" FadeOut="0">17</Step>
+   <Step Number="1" FadeIn="0" Hold="0" FadeOut="0">18</Step>
+  </Function>
+  <Function ID="20" Type="Scene" Name="Ambiance - Salle chaud">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="8">0,255,1,255,2,120,3,20,4,180</FixtureVal>
+   <FixtureVal ID="9">0,255,1,255,2,120,3,20,4,180</FixtureVal>
+  </Function>
+  <Function ID="21" Type="Scene" Name="Ambiance - Salle bleu">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="8">0,255,1,0,2,40,3,255,4,0</FixtureVal>
+   <FixtureVal ID="9">0,255,1,0,2,40,3,255,4,0</FixtureVal>
+  </Function>
+  <Function ID="22" Type="Scene" Name="Ambiance - Salle blanc">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="8">0,255,1,0,2,0,3,0,4,255</FixtureVal>
+   <FixtureVal ID="9">0,255,1,0,2,0,3,0,4,255</FixtureVal>
+  </Function>
+  <Function ID="23" Type="Scene" Name="Ambiance - Salle mauve">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="8">0,255,1,140,2,0,3,255,4,0</FixtureVal>
+   <FixtureVal ID="9">0,255,1,140,2,0,3,255,4,0</FixtureVal>
+  </Function>
+  <Function ID="24" Type="Scene" Name="Blackout PAR scène">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0</FixtureVal>
+   <FixtureVal ID="1">0,0</FixtureVal>
+   <FixtureVal ID="2">0,0</FixtureVal>
+   <FixtureVal ID="4">0,0</FixtureVal>
+   <FixtureVal ID="5">0,0</FixtureVal>
+   <FixtureVal ID="6">0,0</FixtureVal>
+  </Function>
+  <Function ID="25" Type="Scene" Name="Public - Flash blanc">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="11">0,255,1,255,2,255,3,255</FixtureVal>
+  </Function>
+  <Function ID="26" Type="Scene" Name="Public - Rouge">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="11">0,255,1,255,2,0,3,0</FixtureVal>
+  </Function>
+  <Function ID="27" Type="Scene" Name="Public - Bleu">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="11">0,255,1,0,2,0,3,255</FixtureVal>
+  </Function>
+  <Function ID="28" Type="Scene" Name="Public - Ambre">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="11">0,255,1,255,2,110,3,0</FixtureVal>
+  </Function>
+ </Engine>
+ <VirtualConsole>
+<Frame Caption="">
+<Appearance>
+ <FrameStyle>None</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<SoloFrame Caption="Couleurs PAR scène" ID="10">
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>True</ShowEnableButton>
+<WindowState Visible="False" X="10" Y="10" Width="500" Height="200"/>
+<Button Caption="Rouge" ID="1" Icon="">
+<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>#ffff0000</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="0"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Vert" ID="2" Icon="">
+<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>#ff00ff00</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="1"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Bleu" ID="3" Icon="">
+<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>#ff0000ff</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="2"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Ambre" ID="4" Icon="">
+<WindowState Visible="False" X="295" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>#ffff6e00</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="3"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Magenta" ID="5" Icon="">
+<WindowState Visible="False" X="390" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>#ffff00b4</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="4"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Cyan" ID="6" Icon="">
+<WindowState Visible="False" X="10" Y="115" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>#ff00dcff</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="5"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Blanc" ID="7" Icon="">
+<WindowState Visible="False" X="105" Y="115" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>#ffffffff</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="6"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Mauve" ID="8" Icon="">
+<WindowState Visible="False" X="200" Y="115" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>#ff8200ff</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="7"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Scène blanc
+Côté rouge" ID="9" Icon="">
+<WindowState Visible="False" X="295" Y="115" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="8"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+</SoloFrame>
+<SoloFrame Caption="Chases" ID="15">
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>True</ShowEnableButton>
+<WindowState Visible="False" X="10" Y="220" Width="400" Height="120"/>
+<Button Caption="Scène G>D" ID="11" Icon="">
+<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="12"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Vague" ID="12" Icon="">
+<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="16"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Alterne" ID="13" Icon="">
+<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="19"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Stop / Fixe" ID="14" Icon="">
+<WindowState Visible="False" X="295" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="24"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+</SoloFrame>
+<SoloFrame Caption="Ambiance salle" ID="20">
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>True</ShowEnableButton>
+<WindowState Visible="False" X="420" Y="220" Width="400" Height="120"/>
+<Button Caption="chaud" ID="16" Icon="">
+<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="20"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="bleu" ID="17" Icon="">
+<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="21"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="blanc" ID="18" Icon="">
+<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="22"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="mauve" ID="19" Icon="">
+<WindowState Visible="False" X="295" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="23"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+</SoloFrame>
+<SoloFrame Caption="PAR vers public" ID="25">
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>True</ShowEnableButton>
+<WindowState Visible="False" X="10" Y="350" Width="400" Height="120"/>
+<Button Caption="Flash blanc" ID="21" Icon="">
+<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="25"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Rouge" ID="22" Icon="">
+<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="26"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Bleu" ID="23" Icon="">
+<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="27"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Ambre" ID="24" Icon="">
+<WindowState Visible="False" X="295" Y="40" Width="90" Height="70"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<Function ID="28"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+</SoloFrame>
+<Slider Caption="MOSFiATA" ID="26" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">
+<WindowState Visible="False" X="530" Y="10" Width="70" Height="260"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<SliderMode ValueDisplayStyle="Exact" ClickAndGoType="None" Monitor="false">Level</SliderMode>
+<Level LowLimit="0" HighLimit="255" Value="0">
+  <Channel Fixture="0">0</Channel>
+  <Channel Fixture="1">0</Channel>
+  <Channel Fixture="2">0</Channel>
+  <Channel Fixture="4">0</Channel>
+  <Channel Fixture="5">0</Channel>
+  <Channel Fixture="6">0</Channel>
+</Level>
+</Slider>
+<Slider Caption="Salle" ID="27" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">
+<WindowState Visible="False" X="610" Y="10" Width="70" Height="260"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<SliderMode ValueDisplayStyle="Exact" ClickAndGoType="None" Monitor="false">Level</SliderMode>
+<Level LowLimit="0" HighLimit="255" Value="0">
+  <Channel Fixture="8">0</Channel>
+  <Channel Fixture="9">0</Channel>
+</Level>
+</Slider>
+<Slider Caption="FOH max 70%" ID="28" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">
+<WindowState Visible="False" X="690" Y="10" Width="70" Height="260"/>
+<Appearance>
+ <FrameStyle>Sunken</FrameStyle>
+ <ForegroundColor>Default</ForegroundColor>
+ <BackgroundColor>Default</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Default</Font>
+</Appearance>
+<SliderMode ValueDisplayStyle="Exact" ClickAndGoType="None" Monitor="false">Level</SliderMode>
+<Level LowLimit="0" HighLimit="178" Value="0">
+  <Channel Fixture="10">0</Channel>
+  <Channel Fixture="10">1</Channel>
+  <Channel Fixture="10">2</Channel>
+</Level>
+</Slider>
+</Frame>
+<Properties>
+ <Size Width="1920" Height="1080"/>
+ <GrandMaster ChannelMode="Intensity" ValueMode="Reduce" SliderMode="Normal"/>
+</Properties>
+ </VirtualConsole>
+ <SimpleDesk>
+  <Engine/>
+ </SimpleDesk>
+</Workspace>
