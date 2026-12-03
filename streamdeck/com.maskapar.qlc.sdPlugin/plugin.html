@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>maskapar</title></head><body><script>
+const QLC_URL='ws://127.0.0.1:9999/qlcplusWS';
+let sd=null, uuid=null, qlc=null, keys={}, values={}, retry=null;
+const send=o=>{try{sd&&sd.readyState===1&&sd.send(JSON.stringify(o))}catch(e){}};
+function face(ctx){
+  const k=keys[ctx]; if(!k) return; const s=k.settings||{};
+  const on=(s.mode||'bouton')==='bouton' ? (values[s.id]||0)>0 : String(values[s.id])===String(s.value);
+  const up=qlc&&qlc.readyState===1, col=s.color||'#333a44';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144"><rect width="144" height="144" fill="#000"/>`
+   +`<rect x="6" y="6" width="132" height="132" rx="18" fill="${col}" opacity="${on?1:0.45}"/>`
+   +(on?`<rect x="6" y="6" width="132" height="132" rx="18" fill="none" stroke="#fff" stroke-width="8"/>`:'')
+   +(up?'':`<circle cx="124" cy="20" r="10" fill="#e8251a"/>`)+`</svg>`;
+  send({event:'setImage',context:ctx,payload:{image:'data:image/svg+xml;charset=utf8,'+encodeURIComponent(svg),target:0}});
+}
+const faces=()=>Object.keys(keys).forEach(face);
+function connectQLC(){
+  clearTimeout(retry);
+  try{ qlc=new WebSocket(QLC_URL); }catch(e){ retry=setTimeout(connectQLC,3000); return; }
+  qlc.onopen=()=>{ faces(); };
+  qlc.onclose=()=>{ faces(); retry=setTimeout(connectQLC,3000); };
+  qlc.onerror=()=>{};
+  qlc.onmessage=e=>{ const p=String(e.data).split('|');
+    if(/^\d+$/.test(p[0]) && p.length>=3){ values[p[0]]=p[p.length-1]; faces(); } };
+}
+function qsend(msg,ctx){ if(qlc&&qlc.readyState===1){ qlc.send(msg); return true; }
+  send({event:'showAlert',context:ctx}); return false; }
+function connectElgatoStreamDeckSocket(port,pluginUUID,registerEvent,info){
+  uuid=pluginUUID; sd=new WebSocket('ws://127.0.0.1:'+port);
+  sd.onopen=()=>{ send({event:registerEvent,uuid:pluginUUID}); connectQLC(); };
+  sd.onmessage=e=>{ const m=JSON.parse(e.data), c=m.context, s=(m.payload&&m.payload.settings)||{};
+    switch(m.event){
+      case 'willAppear': keys[c]={settings:s}; face(c); break;
+      case 'willDisappear': delete keys[c]; break;
+      case 'didReceiveSettings': keys[c]={settings:s}; face(c); break;
+      case 'keyDown': { if(!s.id){ send({event:'showAlert',context:c}); break; }
+        if((s.mode||'bouton')==='valeur'){ if(qsend(s.id+'|'+(s.value||0),c)){ values[s.id]=String(s.value||0); faces(); } }
+        else qsend(s.id+'|255',c); break; }
+      case 'keyUp': if(s.id && (s.mode||'bouton')!=='valeur') qsend(s.id+'|0',c); break;
+    } };
+}
+</script></body></html>

@@ -1,0 +1,40 @@
+{
+ "Actions": [
+  {
+   "Icon": "imgs/action",
+   "Name": "Bouton QLC+",
+   "UUID": "com.maskapar.qlc.button",
+   "States": [
+    {
+     "Image": "imgs/key"
+    }
+   ],
+   "SupportedInMultiActions": true,
+   "PropertyInspectorPath": "pi.html",
+   "Tooltip": "Appuie sur un bouton ou règle un slider de la Virtual Console QLC+"
+  }
+ ],
+ "Author": "maskapar",
+ "Category": "maskapar",
+ "CategoryIcon": "imgs/category",
+ "CodePath": "plugin.html",
+ "Description": "Contrôle le show maskapar dans QLC+ (WebSocket, port 9999).",
+ "Icon": "imgs/plugin",
+ "Name": "maskapar QLC+",
+ "Version": "1.0.0",
+ "SDKVersion": 2,
+ "OS": [
+  {
+   "Platform": "windows",
+   "MinimumVersion": "10"
+  },
+  {
+   "Platform": "mac",
+   "MinimumVersion": "10.15"
+  }
+ ],
+ "Software": {
+  "MinimumVersion": "5.0"
+ },
+ "URL": "https://github.com/tristanlussier26-spec/maskapar"
+}

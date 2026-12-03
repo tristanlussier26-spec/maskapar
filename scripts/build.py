@@ -55,11 +55,11 @@ def scene(name, vals):  # vals: {fixture:{ch:val}}
     for f in sorted(vals):
         s.append('   <FixtureVal ID="%d">%s</FixtureVal>'%(f,",".join("%d,%d"%(c,v) for c,v in sorted(vals[f].items()))))
     s.append('  </Function>'); funcs.append("\n".join(s)); return i
-def chaser(name, steps, hold=500, fade=0):
+def chaser(name, steps, hold=500, fade=0, order="Loop"):
     i=fid[0]; fid[0]+=1
     s=['  <Function ID="%d" Type="Chaser" Name="%s">'%(i,name),
        '   <Speed FadeIn="%d" FadeOut="%d" Duration="%d"/>'%(fade,fade,hold),
-       '   <Direction>Forward</Direction>','   <RunOrder>Loop</RunOrder>',
+       '   <Direction>Forward</Direction>','   <RunOrder>%s</RunOrder>'%order,
        '   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>']
     for n,st in enumerate(steps):
         s.append('   <Step Number="%d" FadeIn="0" Hold="0" FadeOut="0">%d</Step>'%(n,st))
@@ -85,6 +85,18 @@ ambsc=[(n,scene("Ambiance - "+n,{f:{0:255,1:r,2:g,3:b,4:w} for f in UKIDS})) for
 blk=scene("Blackout PAR scène",{f:{0:0} for f in MOSIDS})
 pubw=scene("Public - Flash blanc",{11:{0:255,1:255,2:255,3:255}})
 pubc=[(n,scene("Public - "+n,{11:{0:255,1:r,2:g,3:b}})) for n,(r,g,b) in [("Rouge",(255,0,0)),("Bleu",(0,0,255)),("Ambre",(255,110,0))]]
+# ---- effets
+ALLMOS=MOSIDS+[11]
+fx_strobe=scene("Effet - Strobe blanc",{f:{0:255,1:255,2:255,3:255,4:230} for f in ALLMOS})
+cs=dict(colscenes)
+fx_rainbow=chaser("Effet - Arc-en-ciel",[cs[n] for n in ["Rouge","Ambre","Vert","Cyan","Bleu","Magenta"]],hold=400,fade=800)
+fx_breathe=chaser("Effet - Respiration",[scene("_resp haut",dims(MOSIDS)),scene("_resp bas",{f:{0:40} for f in MOSIDS})],hold=0,fade=1500)
+L=[0,4,6]; Rr=[1,2,5]
+def rgbd(ids,r,g,b): return {f:{0:255,1:r,2:g,3:b} for f in ids}
+fx_police=chaser("Effet - Police",[scene("_police A",{**rgbd(L,255,0,0),**rgbd(Rr,0,0,255)}),scene("_police B",{**rgbd(L,0,0,255),**rgbd(Rr,255,0,0)})],hold=250)
+fx_sparkle=chaser("Effet - Pétillant",[scene("_pet %d"%f,{f:{0:255,1:255,2:255,3:255}}) for f in MOSIDS],hold=120,order="Random")
+fx_salle=chaser("Effet - Salle couleurs lentes",[f for _,f in ambsc],hold=2000,fade=3000)
+foh=[(n,scene("FOH - "+n,{LEK:{0:v,1:v,2:v}})) for n,v in [("35 %",89),("50 %",127),("70 %",178)]]
 
 # ---- XML
 X=[]; A=X.append
@@ -112,10 +124,13 @@ A(' </Engine>')
 wid=[0]
 def nid(): wid[0]+=1; return wid[0]
 APP=('<Appearance>\n <FrameStyle>%s</FrameStyle>\n <ForegroundColor>Default</ForegroundColor>\n <BackgroundColor>%s</BackgroundColor>\n <BackgroundImage>None</BackgroundImage>\n <Font>Default</Font>\n</Appearance>')
-def button(cap,f,x,y,w=90,h=70,bg="Default"):
-    return ('<Button Caption="%s" ID="%d" Icon="">\n<WindowState Visible="False" X="%d" Y="%d" Width="%d" Height="%d"/>\n%s\n<Function ID="%d"/>\n<Action>Toggle</Action>\n<Intensity Adjust="False">100</Intensity>\n</Button>'
-            %(cap,nid(),x,y,w,h,APP%("Sunken",bg),f))
+WIDS=[]
+def button(cap,f,x,y,w=90,h=70,bg="Default",act="Toggle"):
+    WIDS.append((wid[0]+1,"Bouton",cap.replace("\n"," ")))
+    return ('<Button Caption="%s" ID="%d" Icon="">\n<WindowState Visible="False" X="%d" Y="%d" Width="%d" Height="%d"/>\n%s\n<Function ID="%d"/>\n<Action>%s</Action>\n<Intensity Adjust="False">100</Intensity>\n</Button>'
+            %(cap,nid(),x,y,w,h,APP%("Sunken",bg),f,act))
 def slider(cap,chans,x,y,hi=255,w=70,h=260):
+    WIDS.append((wid[0]+1,"Slider",cap))
     c="\n".join('  <Channel Fixture="%d">%d</Channel>'%(f,ch) for f,ch in chans)
     return ('<Slider Caption="%s" ID="%d" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">\n<WindowState Visible="False" X="%d" Y="%d" Width="%d" Height="%d"/>\n%s\n<SliderMode ValueDisplayStyle="Exact" ClickAndGoType="None" Monitor="false">Level</SliderMode>\n<Level LowLimit="0" HighLimit="%d" Value="0">\n%s\n</Level>\n</Slider>'
             %(cap,nid(),x,y,w,h,APP%("Sunken","Default"),hi,c))
@@ -130,11 +145,17 @@ for k,(n,f) in enumerate(colscenes):
 vc=[]
 vc.append(frame("SoloFrame","Couleurs PAR scène",10,10,500,200,cb))
 vc.append(frame("SoloFrame","Chases",10,220,400,120,[button("Scène G>D",tour,10,40),button("Vague",vague,105,40),button("Alterne",gd,200,40),button("Stop / Fixe",blk,295,40)]))
-vc.append(frame("SoloFrame","Ambiance salle",420,220,400,120,[button(n.replace("Salle ",""),f,10+k*95,40) for k,(n,f) in enumerate(ambsc)]))
-vc.append(frame("SoloFrame","PAR vers public",10,350,400,120,[button("Flash blanc",pubw,10,40)]+[button(n,f,105+k*95,40) for k,(n,f) in enumerate(pubc)]))
+vc.append(frame("SoloFrame","Ambiance salle",420,220,400,120,[button(n,f,10+k*95,40) for k,(n,f) in enumerate(ambsc)]))
+vc.append(frame("SoloFrame","PAR vers public",10,350,400,120,[button("Public flash",pubw,10,40)]+[button("Public "+n.lower(),f,105+k*95,40) for k,(n,f) in enumerate(pubc)]))
+vc.append(frame("SoloFrame","Effets",420,350,500,120,[button("Arc-en-ciel",fx_rainbow,10,40),button("Respiration",fx_breathe,105,40),button("Police",fx_police,200,40),button("Pétillant",fx_sparkle,295,40),button("Salle lente",fx_salle,390,40)]))
+vc.append(frame("Frame","Flash",10,480,200,120,[button("STROBE\n(tenir)",fx_strobe,10,40,act="Flash",bg="#ffe8251a")]))
+vc.append(frame("SoloFrame","FOH lekos",220,480,300,120,[button("FOH "+n,f,10+k*95,40) for k,(n,f) in enumerate(foh)]))
 vc.append(slider("MOSFiATA",[(f,0) for f in MOSIDS],530,10))
 vc.append(slider("Salle",[(f,0) for f in UKIDS],610,10))
 vc.append(slider("FOH max 70%",[(LEK,c) for c in range(3)],690,10,hi=178))
+with open(os.path.join(ROOT,"docs","streamdeck-ids.md"),"w",encoding="utf-8") as fh:
+    fh.write("# IDs des widgets QLC+ pour le Stream Deck\n\nGénéré par scripts/build.py. Message WebSocket : `ID|255` (appui) puis `ID|0` (relâche). Slider : `ID|valeur` (0-255).\n\n| ID | Type | Nom |\n|---|---|---|\n")
+    for i,t,n in WIDS: fh.write("| %d | %s | %s |\n"%(i,t,n))
 A(' <VirtualConsole>\n<Frame Caption="">\n'+APP%("None","Default")+"\n"+"\n".join(vc)+'\n</Frame>\n<Properties>\n <Size Width="1920" Height="1080"/>\n <GrandMaster ChannelMode="Intensity" ValueMode="Reduce" SliderMode="Normal"/>\n</Properties>\n </VirtualConsole>')
 A(' <SimpleDesk>\n  <Engine/>\n </SimpleDesk>\n</Workspace>\n')
 open(os.path.join(SHOW,"Show-PAR.qxw"),"w",encoding="utf-8").write("\n".join(X))

@@ -40,10 +40,29 @@ $show = Join-Path $dest 'show\Show-PAR.qxw'
 if ($qlc) {
   Get-Process qlcplus -ErrorAction SilentlyContinue | Stop-Process -Force
   Write-Host "  OK : $qlc" -ForegroundColor Green
-  Start-Process $qlc -ArgumentList @('-o', "`"$show`"")
-  Write-Host '> Show ouvert. Va dans Inputs/Outputs et coche ta sortie DMX.' -ForegroundColor Green
+  # -w = acces web (WebSocket port 9999) pour le Stream Deck
+  Start-Process $qlc -ArgumentList @('-w', '-o', "`"$show`"")
+  Write-Host '> Show ouvert (acces web actif pour le Stream Deck). Va dans Inputs/Outputs et coche ta sortie DMX.' -ForegroundColor Green
 } else {
   Write-Host '  QLC+ est pas installe sur ce PC.' -ForegroundColor Yellow
   Write-Host '  Installe QLC+ 4 (Windows) a partir de la page qui va s''ouvrir, puis relance la meme commande.' -ForegroundColor Yellow
   Start-Process 'https://www.qlcplus.org/download'
+}
+
+Write-Host '> Stream Deck...' -ForegroundColor Cyan
+$sdExe = "$env:ProgramFiles\Elgato\StreamDeck\StreamDeck.exe"
+$sdPlug = Join-Path $env:APPDATA 'Elgato\StreamDeck\Plugins\com.maskapar.qlc.sdPlugin'
+if (-not (Test-Path $sdExe)) {
+  Write-Host '  Logiciel Stream Deck pas trouve : installe-le, puis relance la commande.' -ForegroundColor Yellow
+} elseif (Test-Path $sdPlug) {
+  Get-Process StreamDeck -ErrorAction SilentlyContinue | Stop-Process -Force
+  Start-Sleep 2
+  Copy-Item (Join-Path $dest 'streamdeck\com.maskapar.qlc.sdPlugin\*') $sdPlug -Recurse -Force
+  Start-Process $sdExe
+  Write-Host '  Plugin mis a jour.' -ForegroundColor Green
+} else {
+  Start-Process (Join-Path $dest 'streamdeck\maskapar.streamDeckPlugin')
+  Start-Sleep 4
+  Start-Process (Join-Path $dest 'streamdeck\maskapar-XL.streamDeckProfile')
+  Write-Host '  Accepte l''installation du plugin et du profil maskapar dans Stream Deck.' -ForegroundColor Green
 }

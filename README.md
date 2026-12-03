@@ -43,6 +43,23 @@ irm https://raw.githubusercontent.com/tristanlussier26-spec/maskapar/main/instal
 
 Télécharge ou met à jour le show dans `Documents\maskapar`, copie les fixtures dans QLC+ et ouvre le show. Si QLC+ est pas installé, la page de téléchargement s'ouvre : installe-le et relance la même commande.
 
+## Effets
+
+Arc-en-ciel (fondu de couleurs), Respiration (dimmer qui pulse), Police (rouge/bleu), Pétillant (aléatoire), Salle lente (U`King), **STROBE** (bouton Flash : tient tant qu'on appuie), presets FOH 35/50/70 %.
+
+## Stream Deck XL
+
+`install.ps1` installe le plugin **maskapar QLC+** et le profil **maskapar** (8 x 4) :
+
+| Rangée | Touches |
+|---|---|
+| 1 | Couleurs : rouge, vert, bleu, ambre, magenta, cyan, blanc, mauve |
+| 2 | Scène G>D, Vague, Alterne, Arc-en-ciel, Respiration, Police, Pétillant, STOP |
+| 3 | Salle chaud/bleu/blanc/lente, Public flash/rouge/bleu, STROBE (tenir) |
+| 4 | PAR 100/50/0 %, Salle 100/0 %, FOH 35 %, FOH 70 %, FOH off |
+
+Le plugin parle à QLC+ par WebSocket (`ws://127.0.0.1:9999/qlcplusWS`), donc QLC+ doit être lancé avec `-w` (le script le fait). Point rouge sur une touche = QLC+ pas joint. Pour changer une touche : glisse l'action **Bouton QLC+** et choisis le widget dans la liste. Les IDs sont dans `docs/streamdeck-ids.md`.
+
 ## Installation à la main (Windows)
 
 1. Copier `fixtures/*.qxf` dans `C:\Users\<toi>\QLC+\Fixtures`, puis redémarrer QLC+.
@@ -56,6 +73,7 @@ Télécharge ou met à jour le show dans `Documents\maskapar`, copie les fixture
 pip install reportlab
 python scripts/build.py   # show/Show-PAR.qxw + fixtures/
 python scripts/pdf.py     # docs/Plan-adressage-DMX.pdf
+python scripts/streamdeck.py   # plugin + profil Stream Deck (pip install pillow)
 ```
 
 Pour enlever un PAR sans changer les autres adresses, ajouter son ID dans `REMOVED` dans `scripts/build.py` (IDs : 0-2 scène, 3 scène 4, 4-5 colonnes, 6-7 mezzanine, 8-9 U`King, 10 lekos, 11 vers public), puis retirer sa ligne dans `scripts/pdf.py`.
