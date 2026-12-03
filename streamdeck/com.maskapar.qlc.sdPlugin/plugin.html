@@ -1,41 +1,62 @@
 <!DOCTYPE html><html><head><meta charset='utf-8'><title>maskapar</title></head><body><script>
-const QLC_URL='ws://127.0.0.1:9999/qlcplusWS';
-let sd=null, uuid=null, qlc=null, keys={}, values={}, retry=null;
+// maskapar : plugin Stream Deck <-> QLC+ (WebSocket sur le port 9999, QLC+ lancé avec -w)
+const QLC='127.0.0.1:9999';
+let sd=null, qlc=null, keys={}, values={}, queue=[], waiting=null, retry=null, poll=null, guard=null;
 const send=o=>{try{sd&&sd.readyState===1&&sd.send(JSON.stringify(o))}catch(e){}};
+const up=()=>qlc&&qlc.readyState===1;
+function active(s){ const v=values[s.id]; const mode=s.mode||'bouton';
+  return mode==='valeur' ? v!==undefined && Number(v)===Number(s.value) : Number(v)>0; }
 function face(ctx){
-  const k=keys[ctx]; if(!k) return; const s=k.settings||{};
-  const on=(s.mode||'bouton')==='bouton' ? (values[s.id]||0)>0 : String(values[s.id])===String(s.value);
-  const up=qlc&&qlc.readyState===1, col=s.color||'#333a44';
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144"><rect width="144" height="144" fill="#000"/>`
-   +`<rect x="6" y="6" width="132" height="132" rx="18" fill="${col}" opacity="${on?1:0.45}"/>`
-   +(on?`<rect x="6" y="6" width="132" height="132" rx="18" fill="none" stroke="#fff" stroke-width="8"/>`:'')
-   +(up?'':`<circle cx="124" cy="20" r="10" fill="#e8251a"/>`)+`</svg>`;
+  const k=keys[ctx]; if(!k||!k.settings) return; const s=k.settings, on=up()&&active(s), col=s.color||'#333a44';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144"><rect width="144" height="144" fill="#000"/>'
+   +'<rect x="6" y="6" width="132" height="132" rx="18" fill="'+col+'" opacity="'+(on?1:0.4)+'"/>'
+   +(on?'<rect x="6" y="6" width="132" height="132" rx="18" fill="none" stroke="#fff" stroke-width="9"/>':'')
+   +(up()?'':'<circle cx="122" cy="22" r="11" fill="#e8251a"/>')+'</svg>';
   send({event:'setImage',context:ctx,payload:{image:'data:image/svg+xml;charset=utf8,'+encodeURIComponent(svg),target:0}});
 }
 const faces=()=>Object.keys(keys).forEach(face);
+// ---- file d'attente : une requête d'état à la fois
+function sync(){ const ids=new Set(Object.values(keys).map(k=>k.settings&&k.settings.id).filter(Boolean));
+  ids.forEach(i=>{ if(!queue.includes(i)) queue.push(i); }); pump(); }
+function pump(){ if(waiting!==null||!queue.length||!up()) return; waiting=queue.shift();
+  qlc.send('QLC+API|getWidgetStatus|'+waiting); clearTimeout(guard); guard=setTimeout(()=>{waiting=null;pump();},1200); }
 function connectQLC(){
-  clearTimeout(retry);
-  try{ qlc=new WebSocket(QLC_URL); }catch(e){ retry=setTimeout(connectQLC,3000); return; }
-  qlc.onopen=()=>{ faces(); };
-  qlc.onclose=()=>{ faces(); retry=setTimeout(connectQLC,3000); };
-  qlc.onerror=()=>{};
-  qlc.onmessage=e=>{ const p=String(e.data).split('|');
-    if(/^\d+$/.test(p[0]) && p.length>=3){ values[p[0]]=p[p.length-1]; faces(); } };
+  clearTimeout(retry); clearInterval(poll); queue=[]; waiting=null;
+  // une requête HTTP à la page web active les messages « ID|BUTTON|etat » poussés par QLC+
+  let go=false; const open=()=>{ if(go) return; go=true;
+    try{ qlc=new WebSocket('ws://'+QLC+'/qlcplusWS'); }catch(e){ retry=setTimeout(connectQLC,3000); return; }
+    qlc.onopen=()=>{ values={}; faces(); sync(); poll=setInterval(sync,3000); };
+    qlc.onclose=()=>{ clearInterval(poll); faces(); retry=setTimeout(connectQLC,3000); };
+    qlc.onerror=()=>{};
+    qlc.onmessage=e=>{ const t=String(e.data); let m;
+      if((m=t.match(/^(\d+)\|(?:BUTTON|SLIDER)\|(\d+)/))){ values[m[1]]=Number(m[2]); faces(); return; }
+      if(t.indexOf('QLC+API|getWidgetStatus|')===0){ if(waiting!==null){ values[waiting]=Number(t.split('|')[2])||0; waiting=null; faces(); } clearTimeout(guard); pump(); } };
+  };
+  try{ fetch('http://'+QLC+'/',{mode:'no-cors',cache:'no-store'}).then(open,open); }catch(e){ open(); }
+  setTimeout(open,2500);
 }
-function qsend(msg,ctx){ if(qlc&&qlc.readyState===1){ qlc.send(msg); return true; }
-  send({event:'showAlert',context:ctx}); return false; }
+const qsend=(msg,ctx)=>{ if(up()){ qlc.send(msg); return true; } send({event:'showAlert',context:ctx}); return false; };
+const press=(id,ctx)=>{ if(qsend(id+'|255',ctx)) qlc.send(id+'|0'); };
 function connectElgatoStreamDeckSocket(port,pluginUUID,registerEvent,info){
-  uuid=pluginUUID; sd=new WebSocket('ws://127.0.0.1:'+port);
+  sd=new WebSocket('ws://127.0.0.1:'+port);
   sd.onopen=()=>{ send({event:registerEvent,uuid:pluginUUID}); connectQLC(); };
   sd.onmessage=e=>{ const m=JSON.parse(e.data), c=m.context, s=(m.payload&&m.payload.settings)||{};
     switch(m.event){
-      case 'willAppear': keys[c]={settings:s}; face(c); break;
+      case 'willAppear': case 'didReceiveSettings': keys[c]={settings:s};
+        if(s.title) send({event:'setTitle',context:c,payload:{title:s.title,target:0}});
+        face(c); sync(); break;
       case 'willDisappear': delete keys[c]; break;
-      case 'didReceiveSettings': keys[c]={settings:s}; face(c); break;
-      case 'keyDown': { if(!s.id){ send({event:'showAlert',context:c}); break; }
-        if((s.mode||'bouton')==='valeur'){ if(qsend(s.id+'|'+(s.value||0),c)){ values[s.id]=String(s.value||0); faces(); } }
-        else qsend(s.id+'|255',c); break; }
-      case 'keyUp': if(s.id && (s.mode||'bouton')!=='valeur') qsend(s.id+'|0',c); break;
+      case 'keyDown': { const mode=s.mode||'bouton';
+        if(!s.id){ send({event:'showAlert',context:c}); break; }
+        if(mode==='valeur'){ if(qsend(s.id+'|'+(s.value||0),c)){ values[s.id]=Number(s.value||0); faces(); } }
+        else if(mode==='maintenir') press(s.id,c);          // tenir : allume à l'appui...
+        else qsend(s.id+'|255',c);
+        break; }
+      case 'keyUp': { const mode=s.mode||'bouton';
+        if(!s.id) break;
+        if(mode==='maintenir'){ if(Number(values[s.id])>0||true) press(s.id,c); }   // ...et éteint au relâchement
+        else if(mode==='bouton') qsend(s.id+'|0',c);
+        break; }
     } };
 }
 </script></body></html>

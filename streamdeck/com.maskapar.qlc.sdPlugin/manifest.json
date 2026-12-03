@@ -1,9 +1,13 @@
 {
+ "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
  "Actions": [
   {
    "Icon": "imgs/action",
    "Name": "Bouton QLC+",
    "UUID": "com.maskapar.qlc.button",
+   "Controllers": [
+    "Keypad"
+   ],
    "States": [
     {
      "Image": "imgs/key"
@@ -21,8 +25,6 @@
  "Description": "Contrôle le show maskapar dans QLC+ (WebSocket, port 9999).",
  "Icon": "imgs/plugin",
  "Name": "maskapar QLC+",
- "Version": "1.0.0",
- "SDKVersion": 2,
  "OS": [
   {
    "Platform": "windows",
@@ -30,11 +32,23 @@
   },
   {
    "Platform": "mac",
-   "MinimumVersion": "10.15"
+   "MinimumVersion": "12"
   }
  ],
+ "Profiles": [
+  {
+   "Name": "profiles/maskapar-XL",
+   "DeviceType": 2,
+   "AutoInstall": true,
+   "DontAutoSwitchWhenInstalled": false,
+   "Readonly": false
+  }
+ ],
+ "SDKVersion": 2,
  "Software": {
-  "MinimumVersion": "5.0"
+  "MinimumVersion": "6.4"
  },
+ "UUID": "com.maskapar.qlc",
+ "Version": "1.1.0.0",
  "URL": "https://github.com/tristanlussier26-spec/maskapar"
 }

@@ -40,9 +40,11 @@ $show = Join-Path $dest 'show\Show-PAR.qxw'
 if ($qlc) {
   Get-Process qlcplus -ErrorAction SilentlyContinue | Stop-Process -Force
   Write-Host "  OK : $qlc" -ForegroundColor Green
-  # -w = acces web (WebSocket port 9999) pour le Stream Deck
-  Start-Process $qlc -ArgumentList @('-w', '-o', "`"$show`"")
-  Write-Host '> Show ouvert (acces web actif pour le Stream Deck). Va dans Inputs/Outputs et coche ta sortie DMX.' -ForegroundColor Green
+  Start-Sleep 1
+  # -w = acces web (WebSocket port 9999, pour le Stream Deck) ; -p = mode Operate (les boutons de la Virtual Console marchent direct)
+  Start-Process $qlc -ArgumentList @('-w', '-p', '-o', "`"$show`"")
+  Write-Host '> Show ouvert en mode Operate (acces web actif pour le Stream Deck).' -ForegroundColor Green
+  Write-Host '  Premiere fois : onglet Inputs/Outputs -> coche ta sortie DMX (USB ou Art-Net).' -ForegroundColor Green
 } else {
   Write-Host '  QLC+ est pas installe sur ce PC.' -ForegroundColor Yellow
   Write-Host '  Installe QLC+ 4 (Windows) a partir de la page qui va s''ouvrir, puis relance la meme commande.' -ForegroundColor Yellow
@@ -62,7 +64,6 @@ if (-not (Test-Path $sdExe)) {
   Write-Host '  Plugin mis a jour.' -ForegroundColor Green
 } else {
   Start-Process (Join-Path $dest 'streamdeck\maskapar.streamDeckPlugin')
-  Start-Sleep 4
-  Start-Process (Join-Path $dest 'streamdeck\maskapar-XL.streamDeckProfile')
-  Write-Host '  Accepte l''installation du plugin et du profil maskapar dans Stream Deck.' -ForegroundColor Green
+  Write-Host '  Accepte l''installation du plugin dans Stream Deck : le profil maskapar (8 x 4) s''installe avec.' -ForegroundColor Green
+  Write-Host "  Si le profil n'apparait pas : double-clic sur $dest\streamdeck\maskapar-XL.streamDeckProfile" -ForegroundColor Yellow
 }

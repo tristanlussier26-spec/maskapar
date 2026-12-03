@@ -16,7 +16,7 @@ Généré par scripts/build.py. Message WebSocket : `ID|255` (appui) puis `ID|0`
 | 11 | Bouton | Scène G>D |
 | 12 | Bouton | Vague |
 | 13 | Bouton | Alterne |
-| 14 | Bouton | Stop / Fixe |
+| 14 | Bouton | Stop chase |
 | 16 | Bouton | Salle chaud |
 | 17 | Bouton | Salle bleu |
 | 18 | Bouton | Salle blanc |
@@ -30,10 +30,12 @@ Généré par scripts/build.py. Message WebSocket : `ID|255` (appui) puis `ID|0`
 | 28 | Bouton | Police |
 | 29 | Bouton | Pétillant |
 | 30 | Bouton | Salle lente |
-| 32 | Bouton | STROBE (tenir) |
+| 32 | Bouton | STROBE |
 | 34 | Bouton | FOH 35 % |
 | 35 | Bouton | FOH 50 % |
 | 36 | Bouton | FOH 70 % |
-| 38 | Slider | MOSFiATA |
-| 39 | Slider | Salle |
-| 40 | Slider | FOH max 70% |
+| 38 | Bouton | STOP TOUT |
+| 39 | Bouton | BLACKOUT |
+| 41 | Slider | MOSFiATA |
+| 42 | Slider | Salle |
+| 43 | Slider | FOH max 70% |
