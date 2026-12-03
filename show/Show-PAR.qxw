@@ -8,7 +8,10 @@
  </Creator>
  <Engine>
   <InputOutputMap>
-   <Universe Name="Universe 1" ID="0"/>
+   <Universe Name="Universe 1" ID="0" Passthrough="False">
+    <Output Plugin="DMX USB" Line="0"/>
+    <Output Plugin="ArtNet" Line="0"/>
+   </Universe>
   </InputOutputMap>
   <Fixture>
    <Manufacturer>MOSFiATA</Manufacturer>
@@ -500,122 +503,122 @@
 <Appearance>
  <FrameStyle>None</FrameStyle>
  <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
+ <BackgroundColor>4279309595</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <SoloFrame Caption="Couleurs PAR scène" ID="10">
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4293323247</ForegroundColor>
+ <BackgroundColor>4279967784</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,11,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <AllowChildren>True</AllowChildren>
 <AllowResize>True</AllowResize>
 <ShowHeader>True</ShowHeader>
-<ShowEnableButton>True</ShowEnableButton>
-<WindowState Visible="False" X="10" Y="10" Width="500" Height="200"/>
+<ShowEnableButton>False</ShowEnableButton>
+<WindowState Visible="False" X="10" Y="10" Width="502" Height="198"/>
 <Button Caption="Rouge" ID="1" Icon="">
-<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
+<WindowState Visible="False" X="8" Y="44" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ffff0000</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4292878363</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="0"/>
 <Action>Toggle</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
 <Button Caption="Vert" ID="2" Icon="">
-<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
+<WindowState Visible="False" X="106" Y="44" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ff00ff00</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4279416906</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="1"/>
 <Action>Toggle</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
 <Button Caption="Bleu" ID="3" Icon="">
-<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
+<WindowState Visible="False" X="204" Y="44" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ff0000ff</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4280176608</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="2"/>
 <Action>Toggle</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
 <Button Caption="Ambre" ID="4" Icon="">
-<WindowState Visible="False" X="295" Y="40" Width="90" Height="70"/>
+<WindowState Visible="False" X="302" Y="44" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ffff6e00</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4294932992</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="3"/>
 <Action>Toggle</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
 <Button Caption="Magenta" ID="5" Icon="">
-<WindowState Visible="False" X="390" Y="40" Width="90" Height="70"/>
+<WindowState Visible="False" X="400" Y="44" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ffff00b4</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4294909876</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="4"/>
 <Action>Toggle</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
 <Button Caption="Cyan" ID="6" Icon="">
-<WindowState Visible="False" X="10" Y="115" Width="90" Height="70"/>
+<WindowState Visible="False" X="8" Y="118" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ff00dcff</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4279308561</ForegroundColor>
+ <BackgroundColor>4279424754</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="5"/>
 <Action>Toggle</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
 <Button Caption="Blanc" ID="7" Icon="">
-<WindowState Visible="False" X="105" Y="115" Width="90" Height="70"/>
+<WindowState Visible="False" X="106" Y="118" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ffffffff</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4279308561</ForegroundColor>
+ <BackgroundColor>4294111986</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="6"/>
 <Action>Toggle</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
 <Button Caption="Mauve" ID="8" Icon="">
-<WindowState Visible="False" X="200" Y="115" Width="90" Height="70"/>
+<WindowState Visible="False" X="204" Y="118" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ff8200ff</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4287245282</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="7"/>
 <Action>Toggle</Action>
@@ -623,422 +626,91 @@
 </Button>
 <Button Caption="Scène blanc
 Côté rouge" ID="9" Icon="">
-<WindowState Visible="False" X="295" Y="115" Width="90" Height="70"/>
+<WindowState Visible="False" X="302" Y="118" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4288887354</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="8"/>
 <Action>Toggle</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
 </SoloFrame>
-<SoloFrame Caption="Chases" ID="15">
+<Frame Caption="Général" ID="14">
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4293323247</ForegroundColor>
+ <BackgroundColor>4279967784</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,11,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <AllowChildren>True</AllowChildren>
 <AllowResize>True</AllowResize>
 <ShowHeader>True</ShowHeader>
-<ShowEnableButton>True</ShowEnableButton>
-<WindowState Visible="False" X="10" Y="220" Width="400" Height="120"/>
-<Button Caption="Scène G>D" ID="11" Icon="">
-<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
+<ShowEnableButton>False</ShowEnableButton>
+<WindowState Visible="False" X="522" Y="10" Width="208" Height="198"/>
+<Button Caption="STROBE" ID="11" Icon="">
+<WindowState Visible="False" X="8" Y="44" Width="188" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4279308561</ForegroundColor>
+ <BackgroundColor>4294243572</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="12"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Vague" ID="12" Icon="">
-<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="16"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Alterne" ID="13" Icon="">
-<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="19"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Stop chase" ID="14" Icon="">
-<WindowState Visible="False" X="295" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="24"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-</SoloFrame>
-<SoloFrame Caption="Ambiance salle" ID="20">
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<AllowChildren>True</AllowChildren>
-<AllowResize>True</AllowResize>
-<ShowHeader>True</ShowHeader>
-<ShowEnableButton>True</ShowEnableButton>
-<WindowState Visible="False" X="420" Y="220" Width="400" Height="120"/>
-<Button Caption="Salle chaud" ID="16" Icon="">
-<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="20"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Salle bleu" ID="17" Icon="">
-<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="21"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Salle blanc" ID="18" Icon="">
-<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="22"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Salle mauve" ID="19" Icon="">
-<WindowState Visible="False" X="295" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="23"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-</SoloFrame>
-<SoloFrame Caption="PAR vers public" ID="25">
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<AllowChildren>True</AllowChildren>
-<AllowResize>True</AllowResize>
-<ShowHeader>True</ShowHeader>
-<ShowEnableButton>True</ShowEnableButton>
-<WindowState Visible="False" X="10" Y="350" Width="400" Height="120"/>
-<Button Caption="Public flash" ID="21" Icon="">
-<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="25"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Public rouge" ID="22" Icon="">
-<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="26"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Public bleu" ID="23" Icon="">
-<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="27"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Public ambre" ID="24" Icon="">
-<WindowState Visible="False" X="295" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="28"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-</SoloFrame>
-<SoloFrame Caption="Effets" ID="31">
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<AllowChildren>True</AllowChildren>
-<AllowResize>True</AllowResize>
-<ShowHeader>True</ShowHeader>
-<ShowEnableButton>True</ShowEnableButton>
-<WindowState Visible="False" X="420" Y="350" Width="500" Height="120"/>
-<Button Caption="Arc-en-ciel" ID="26" Icon="">
-<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="32"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Respiration" ID="27" Icon="">
-<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="35"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Police" ID="28" Icon="">
-<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="38"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Pétillant" ID="29" Icon="">
-<WindowState Visible="False" X="295" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="45"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="Salle lente" ID="30" Icon="">
-<WindowState Visible="False" X="390" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="46"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-</SoloFrame>
-<Frame Caption="Strobe" ID="33">
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<AllowChildren>True</AllowChildren>
-<AllowResize>True</AllowResize>
-<ShowHeader>True</ShowHeader>
-<ShowEnableButton>True</ShowEnableButton>
-<WindowState Visible="False" X="10" Y="480" Width="200" Height="120"/>
-<Button Caption="STROBE" ID="32" Icon="">
-<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ffe8251a</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Function ID="31"/>
 <Action>Toggle</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
-</Frame>
-<SoloFrame Caption="FOH lekos" ID="37">
+<Button Caption="" ID="12" Icon="">
+<WindowState Visible="False" X="8" Y="118" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4290843167</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<AllowChildren>True</AllowChildren>
-<AllowResize>True</AllowResize>
-<ShowHeader>True</ShowHeader>
-<ShowEnableButton>True</ShowEnableButton>
-<WindowState Visible="False" X="220" Y="480" Width="300" Height="120"/>
-<Button Caption="FOH 35 %" ID="34" Icon="">
-<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="47"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="FOH 50 %" ID="35" Icon="">
-<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="48"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-<Button Caption="FOH 70 %" ID="36" Icon="">
-<WindowState Visible="False" X="200" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<Function ID="49"/>
-<Action>Toggle</Action>
-<Intensity Adjust="False">100</Intensity>
-</Button>
-</SoloFrame>
-<Frame Caption="Général" ID="40">
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
-</Appearance>
-<AllowChildren>True</AllowChildren>
-<AllowResize>True</AllowResize>
-<ShowHeader>True</ShowHeader>
-<ShowEnableButton>True</ShowEnableButton>
-<WindowState Visible="False" X="530" Y="480" Width="200" Height="120"/>
-<Button Caption="STOP TOUT" ID="38" Icon="">
-<WindowState Visible="False" X="10" Y="40" Width="90" Height="70"/>
-<Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ffe8251a</BackgroundColor>
- <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Action>StopAll</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
-<Button Caption="BLACKOUT" ID="39" Icon="">
-<WindowState Visible="False" X="105" Y="40" Width="90" Height="70"/>
+<Button Caption="" ID="13" Icon="">
+<WindowState Visible="False" X="106" Y="118" Width="90" Height="64"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>#ff333333</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4278914321</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <Action>Blackout</Action>
 <Intensity Adjust="False">100</Intensity>
 </Button>
 </Frame>
-<Slider Caption="MOSFiATA" ID="41" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">
-<WindowState Visible="False" X="530" Y="10" Width="70" Height="260"/>
+<Frame Caption="Niveaux" ID="18">
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4293323247</ForegroundColor>
+ <BackgroundColor>4279967784</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,11,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>False</ShowEnableButton>
+<WindowState Visible="False" X="740" Y="10" Width="288" Height="198"/>
+<Slider Caption="MOSFiATA" ID="15" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">
+<WindowState Visible="False" X="6" Y="38" Width="90" Height="152"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4280560181</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <SliderMode ValueDisplayStyle="Exact" ClickAndGoType="None" Monitor="false">Level</SliderMode>
 <Level LowLimit="0" HighLimit="255" Value="0">
@@ -1050,14 +722,14 @@ Côté rouge" ID="9" Icon="">
   <Channel Fixture="6">0</Channel>
 </Level>
 </Slider>
-<Slider Caption="Salle" ID="42" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">
-<WindowState Visible="False" X="610" Y="10" Width="70" Height="260"/>
+<Slider Caption="Salle" ID="16" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">
+<WindowState Visible="False" X="98" Y="38" Width="90" Height="152"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4280560181</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <SliderMode ValueDisplayStyle="Exact" ClickAndGoType="None" Monitor="false">Level</SliderMode>
 <Level LowLimit="0" HighLimit="255" Value="0">
@@ -1065,14 +737,14 @@ Côté rouge" ID="9" Icon="">
   <Channel Fixture="9">0</Channel>
 </Level>
 </Slider>
-<Slider Caption="FOH max 70%" ID="43" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">
-<WindowState Visible="False" X="690" Y="10" Width="70" Height="260"/>
+<Slider Caption="FOH max 70%" ID="17" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">
+<WindowState Visible="False" X="190" Y="38" Width="90" Height="152"/>
 <Appearance>
- <FrameStyle>Sunken</FrameStyle>
- <ForegroundColor>Default</ForegroundColor>
- <BackgroundColor>Default</BackgroundColor>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4282003218</BackgroundColor>
  <BackgroundImage>None</BackgroundImage>
- <Font>Default</Font>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
 </Appearance>
 <SliderMode ValueDisplayStyle="Exact" ClickAndGoType="None" Monitor="false">Level</SliderMode>
 <Level LowLimit="0" HighLimit="178" Value="0">
@@ -1082,8 +754,339 @@ Côté rouge" ID="9" Icon="">
 </Level>
 </Slider>
 </Frame>
+<SoloFrame Caption="Chases" ID="23">
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4293323247</ForegroundColor>
+ <BackgroundColor>4279967784</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,11,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>False</ShowEnableButton>
+<WindowState Visible="False" X="10" Y="218" Width="404" Height="126"/>
+<Button Caption="Scène G>D" ID="19" Icon="">
+<WindowState Visible="False" X="8" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4280971159</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="12"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Vague" ID="20" Icon="">
+<WindowState Visible="False" X="106" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4280971159</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="16"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Alterne" ID="21" Icon="">
+<WindowState Visible="False" X="204" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4280971159</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="19"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Stop chase" ID="22" Icon="">
+<WindowState Visible="False" X="302" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4283060576</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="24"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+</SoloFrame>
+<SoloFrame Caption="Effets" ID="29">
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4293323247</ForegroundColor>
+ <BackgroundColor>4279967784</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,11,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>False</ShowEnableButton>
+<WindowState Visible="False" X="424" Y="218" Width="502" Height="126"/>
+<Button Caption="Arc-en-ciel" ID="24" Icon="">
+<WindowState Visible="False" X="8" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4286262463</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="32"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Respiration" ID="25" Icon="">
+<WindowState Visible="False" X="106" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4280262026</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="35"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Police" ID="26" Icon="">
+<WindowState Visible="False" X="204" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4290058142</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="38"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Pétillant" ID="27" Icon="">
+<WindowState Visible="False" X="302" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4279308561</ForegroundColor>
+ <BackgroundColor>4292910879</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="45"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Salle lente" ID="28" Icon="">
+<WindowState Visible="False" X="400" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4282606062</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="46"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+</SoloFrame>
+<SoloFrame Caption="Ambiance salle" ID="34">
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4293323247</ForegroundColor>
+ <BackgroundColor>4279967784</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,11,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>False</ShowEnableButton>
+<WindowState Visible="False" X="10" Y="354" Width="404" Height="126"/>
+<Button Caption="Salle chaud" ID="30" Icon="">
+<WindowState Visible="False" X="8" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4292440858</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="20"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Salle bleu" ID="31" Icon="">
+<WindowState Visible="False" X="106" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4280246230</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="21"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Salle blanc" ID="32" Icon="">
+<WindowState Visible="False" X="204" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4279308561</ForegroundColor>
+ <BackgroundColor>4292401368</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="22"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Salle mauve" ID="33" Icon="">
+<WindowState Visible="False" X="302" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4287250385</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="23"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+</SoloFrame>
+<SoloFrame Caption="PAR vers public" ID="39">
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4293323247</ForegroundColor>
+ <BackgroundColor>4279967784</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,11,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>False</ShowEnableButton>
+<WindowState Visible="False" X="424" Y="354" Width="404" Height="126"/>
+<Button Caption="Public flash" ID="35" Icon="">
+<WindowState Visible="False" X="8" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4279308561</ForegroundColor>
+ <BackgroundColor>4294111986</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="25"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Public rouge" ID="36" Icon="">
+<WindowState Visible="False" X="106" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4292225064</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="26"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Public bleu" ID="37" Icon="">
+<WindowState Visible="False" X="204" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4280246230</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="27"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="Public ambre" ID="38" Icon="">
+<WindowState Visible="False" X="302" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4292905472</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="28"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+</SoloFrame>
+<SoloFrame Caption="FOH lekos (max 70 %)" ID="43">
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4293323247</ForegroundColor>
+ <BackgroundColor>4279967784</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,11,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<AllowChildren>True</AllowChildren>
+<AllowResize>True</AllowResize>
+<ShowHeader>True</ShowHeader>
+<ShowEnableButton>False</ShowEnableButton>
+<WindowState Visible="False" X="838" Y="354" Width="306" Height="126"/>
+<Button Caption="FOH 35 %" ID="40" Icon="">
+<WindowState Visible="False" X="8" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4287261978</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="47"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="FOH 50 %" ID="41" Icon="">
+<WindowState Visible="False" X="106" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4294967295</ForegroundColor>
+ <BackgroundColor>4289759775</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="48"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+<Button Caption="FOH 70 %" ID="42" Icon="">
+<WindowState Visible="False" X="204" Y="44" Width="90" Height="64"/>
+<Appearance>
+ <FrameStyle>Raised</FrameStyle>
+ <ForegroundColor>4279308561</ForegroundColor>
+ <BackgroundColor>4292454689</BackgroundColor>
+ <BackgroundImage>None</BackgroundImage>
+ <Font>Sans Serif,10,-1,5,75,0,0,0,0,0</Font>
+</Appearance>
+<Function ID="49"/>
+<Action>Toggle</Action>
+<Intensity Adjust="False">100</Intensity>
+</Button>
+</SoloFrame>
+</Frame>
 <Properties>
- <Size Width="1920" Height="1080"/>
+ <Size Width="1154" Height="490"/>
  <GrandMaster ChannelMode="Intensity" ValueMode="Reduce" SliderMode="Normal"/>
 </Properties>
  </VirtualConsole>

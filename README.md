@@ -43,9 +43,13 @@ Dans PowerShell :
 irm https://raw.githubusercontent.com/tristanlussier26-spec/maskapar/main/install.ps1 | iex
 ```
 
-Télécharge ou met à jour le show dans `Documents\maskapar`, copie les fixtures dans QLC+, relance QLC+ avec le show (`-w` accès web pour le Stream Deck, `-p` mode Operate) et installe le plugin + profil Stream Deck. Si QLC+ est pas installé, la page de téléchargement s'ouvre : installe-le et relance la même commande.
+Télécharge ou met à jour le show dans `Documents\maskapar`, copie les fixtures dans QLC+, relance QLC+ avec le show (`-w` accès web pour le Stream Deck, `-p` mode Operate), vérifie que Windows voit l'adaptateur USB-DMX et installe le plugin + profil Stream Deck.
+
+**Sortie DMX :** le show est déjà branché sur le câble USB-DMX (plugin « DMX USB », 1er appareil) **et** sur l'Art-Net (vers le Pi). Une sortie sans appareil est simplement ignorée. Si rien s'allume : onglet *Inputs/Outputs* de QLC+ → vérifie que ton adaptateur est coché pour Universe 1. Si le diagnostic de l'installeur dit qu'il voit pas l'adaptateur, c'est un problème de câble ou de pilote FTDI (Gestionnaire de périphériques). Si QLC+ est pas installé, la page de téléchargement s'ouvre : installe-le et relance la même commande.
 
 ## Virtual Console
+
+![Virtual Console](docs/Virtual-Console-apercu.png)
 
 | Cadre | Boutons |
 |---|---|
@@ -74,7 +78,9 @@ Le strobe est fait par logiciel (le dimmer clignote à ~8 Hz) et pas avec le can
 | 3 | Salle chaud/bleu/blanc/lente, Public flash/rouge/bleu + STROBE (tenir) |
 | 4 | PAR 100/50/0 %, Salle 100/0 %, FOH 35 %, FOH 70 %, FOH off |
 
-Les touches s'allument quand le bouton correspondant est actif dans QLC+ (retour d'état). Point rouge sur une touche = QLC+ pas joint. Le plugin parle à QLC+ par WebSocket (`ws://127.0.0.1:9999/qlcplusWS`). Pour changer une touche : glisse l'action **Bouton QLC+** et choisis le widget dans la liste (modes : appuyer, valeur de slider, tenir). Les IDs des widgets sont dans `docs/streamdeck-ids.md`.
+![Stream Deck XL](docs/Stream-Deck-apercu.png)
+
+Chaque touche a son icône et son nom dessinés. Éteinte : tuile sombre avec liseré de couleur. Active : tuile pleine couleur avec contour blanc (retour d'état de QLC+, même si tu appuies sur QLC+ ou sur un autre appareil). Les touches retrouvent leur bouton par le **nom** dans QLC+, pas par le numéro. Point rouge sur une touche = QLC+ pas joint. Le plugin parle à QLC+ par WebSocket (`ws://127.0.0.1:9999/qlcplusWS`). Pour changer une touche : glisse l'action **Bouton QLC+** et choisis le widget dans la liste (modes : appuyer, valeur de slider, tenir). Les IDs des widgets sont dans `docs/streamdeck-ids.md`.
 
 ## Installation à la main (Windows)
 
@@ -101,7 +107,8 @@ Le show et le plugin Stream Deck sont testés contre un vrai QLC+ (4.12.7, sans 
 ```bash
 cp fixtures/*.qxf show/ && xvfb-run -a qlcplus -d 0 -w -p -o show/Show-PAR.qxw &
 pip install websockets && python3 tests/test_show.py          # adresses, couleurs, FOH plafonné, strobe, chases, STOP/BLACKOUT
-cd tests && npm i && node test_plugin.mjs                     # plugin Stream Deck : 32 touches du profil, retour d'état, mode tenir
+cd tests && npm i && node test_plugin.mjs                     # plugin Stream Deck : 32 touches du profil, retour d'état, mode tenir, résolution par nom
+node preview_streamdeck.mjs apercu.html  # aperçu 8x4 des touches (ouvrir dans un navigateur)
 ```
 
 Pas testé sur un vrai Windows ni avec un vrai Stream Deck physique ; l'ordre des canaux des PAR est à valider sur le matériel.

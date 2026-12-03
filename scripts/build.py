@@ -115,7 +115,9 @@ X=[]; A=X.append
 A('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE Workspace>')
 A('<Workspace xmlns="http://www.qlcplus.org/Workspace" CurrentWindow="VirtualConsole">')
 A(' <Creator>\n  <Name>Q Light Controller Plus</Name>\n  <Version>4.13.1</Version>\n  <Author>%s</Author>\n </Creator>'%AUTH)
-A(' <Engine>\n  <InputOutputMap>\n   <Universe Name="Universe 1" ID="0"/>\n  </InputOutputMap>')
+# Sortie déjà réglée (sinon QLC+ n'envoie rien) : câble USB-DMX (plugin « DMX USB », 1er appareil) ET Art-Net (vers le Pi).
+# Testé sur un vrai QLC+ : deux sorties sur un même univers marchent ; une sortie sans appareil est ignorée.
+A(' <Engine>\n  <InputOutputMap>\n   <Universe Name="Universe 1" ID="0" Passthrough="False">\n    <Output Plugin="DMX USB" Line="0"/>\n    <Output Plugin="ArtNet" Line="0"/>\n   </Universe>\n  </InputOutputMap>')
 for i,n,m,mo,mode,addr,nch in fx:
     A('  <Fixture>\n   <Manufacturer>%s</Manufacturer>\n   <Model>%s</Model>\n   <Mode>%s</Mode>\n   <ID>%d</ID>\n   <Name>%s</Name>\n   <Universe>0</Universe>\n   <Address>%d</Address>\n   <Channels>%d</Channels>\n  </Fixture>'%(m,mo,mode,i,n,addr-1,nch))
 def grp(gid,name,rows):  # rows: list of lists of fixture ids
@@ -135,41 +137,66 @@ A(' </Engine>')
 # ---- Virtual Console
 wid=[0]
 def nid(): wid[0]+=1; return wid[0]
-APP=('<Appearance>\n <FrameStyle>%s</FrameStyle>\n <ForegroundColor>Default</ForegroundColor>\n <BackgroundColor>%s</BackgroundColor>\n <BackgroundImage>None</BackgroundImage>\n <Font>Default</Font>\n</Appearance>')
+# ---------- Virtual Console : thème sombre, boutons colorés, grille propre ----------
+BW,BH,PX,PY=90,64,98,74      # taille d'un bouton et pas de la grille
+HD=44                        # hauteur utile de l'en-tête d'un cadre (les boutons commencent en dessous)
+FONT="Sans Serif,10,-1,5,75,0,0,0,0,0"    # gras
+FONT_FRAME="Sans Serif,11,-1,5,75,0,0,0,0,0"
+def qc(c):
+    # QLC+ lit les couleurs de la Virtual Console comme un entier décimal 0xAARRGGBB (et non "#rrggbb", qui donne du noir)
+    return c if c=="Default" else str(0xff000000|int(c[1:],16))
+def lum(c): r,g,b=int(c[1:3],16),int(c[3:5],16),int(c[5:7],16); return 0.299*r+0.587*g+0.114*b
+APP=('<Appearance>\n <FrameStyle>%s</FrameStyle>\n <ForegroundColor>%s</ForegroundColor>\n <BackgroundColor>%s</BackgroundColor>\n <BackgroundImage>None</BackgroundImage>\n <Font>%s</Font>\n</Appearance>')
 WIDS=[]
-def button(cap,f,x,y,w=90,h=70,bg="Default",act="Toggle"):
+def button(cap,f,x,y,w=BW,h=BH,bg="#3a4150",act="Toggle"):
     WIDS.append((wid[0]+1,"Bouton",cap.replace("\n"," ")))
     fn='<Function ID="%d"/>\n'%f if f is not None else ''
+    fg="#111111" if lum(bg)>150 else "#ffffff"
+    if act in("StopAll","Blackout"): cap=""     # QLC+ dessine son icône sur ces deux boutons : pas de texte par-dessus
     return ('<Button Caption="%s" ID="%d" Icon="">\n<WindowState Visible="False" X="%d" Y="%d" Width="%d" Height="%d"/>\n%s\n%s<Action>%s</Action>\n<Intensity Adjust="False">100</Intensity>\n</Button>'
-            %(cap,nid(),x,y,w,h,APP%("Sunken",bg),fn,act))
-def slider(cap,chans,x,y,hi=255,w=70,h=260):
+            %(cap,nid(),x,y,w,h,APP%("Raised",qc(fg),qc(bg),FONT),fn,act))
+def slider(cap,chans,x,y,hi=255,w=90,h=140,bg="#242a35"):
     WIDS.append((wid[0]+1,"Slider",cap))
     c="\n".join('  <Channel Fixture="%d">%d</Channel>'%(f,ch) for f,ch in chans)
     return ('<Slider Caption="%s" ID="%d" WidgetStyle="Slider" InvertedAppearance="false" CatchValues="true">\n<WindowState Visible="False" X="%d" Y="%d" Width="%d" Height="%d"/>\n%s\n<SliderMode ValueDisplayStyle="Exact" ClickAndGoType="None" Monitor="false">Level</SliderMode>\n<Level LowLimit="0" HighLimit="%d" Value="0">\n%s\n</Level>\n</Slider>'
-            %(cap,nid(),x,y,w,h,APP%("Sunken","Default"),hi,c))
-def frame(tag,cap,x,y,w,h,children):
-    return ('<%s Caption="%s" ID="%d">\n%s\n<AllowChildren>True</AllowChildren>\n<AllowResize>True</AllowResize>\n<ShowHeader>True</ShowHeader>\n<ShowEnableButton>True</ShowEnableButton>\n<WindowState Visible="False" X="%d" Y="%d" Width="%d" Height="%d"/>\n%s\n</%s>'
-            %(tag,cap,nid(),APP%("Sunken","Default"),x,y,w,h,"\n".join(children),tag))
-def hexc(r,g,b): return "#ff%02x%02x%02x"%(r,g,b)
-cb=[]
-for k,(n,f) in enumerate(colscenes):
-    rgb=colors.get(n)
-    cb.append(button(n,f,10+(k%5)*95,40+(k//5)*75,bg=hexc(*rgb) if rgb else "Default"))
+            %(cap,nid(),x,y,w,h,APP%("Raised",qc("#ffffff"),qc(bg),FONT),hi,c))
+def frame(tag,cap,x,y,w,h,children,bg="#1b2028"):
+    return ('<%s Caption="%s" ID="%d">\n%s\n<AllowChildren>True</AllowChildren>\n<AllowResize>True</AllowResize>\n<ShowHeader>True</ShowHeader>\n<ShowEnableButton>False</ShowEnableButton>\n<WindowState Visible="False" X="%d" Y="%d" Width="%d" Height="%d"/>\n%s\n</%s>'
+            %(tag,cap,nid(),APP%("Raised",qc("#e6e9ef"),qc(bg),FONT_FRAME),x,y,w,h,"\n".join(children),tag))
+def fw(n): return n*PX+12                    # largeur d'un cadre pour n colonnes
+def bx(k): return 8+(k%5)*PX                 # x du bouton k (5 colonnes max)
+def by(k): return HD+(k//5)*PY
+def btns(items): return [button(c,f,bx(k),by(k),bg=bg) for k,(c,f,bg) in enumerate(items)]
+
+COL={"Rouge":"#e0201b","Vert":"#12b84a","Bleu":"#1e4fe0","Ambre":"#ff7a00","Magenta":"#ff1fb4","Cyan":"#12d6f2","Blanc":"#f2f2f2","Mauve":"#8a2be2"}
+cb=[(n,f,COL.get(n,"#a33a3a")) for n,f in colscenes]
+ambcol={"Salle chaud":"#d9731a","Salle bleu":"#1f5fd6","Salle blanc":"#d8d8d8","Salle mauve":"#8a3fd1"}
+pubcol={"Rouge":"#d62828","Bleu":"#1f5fd6","Ambre":"#e08a00"}
 vc=[]
-vc.append(frame("SoloFrame","Couleurs PAR scène",10,10,500,200,cb))
-vc.append(frame("SoloFrame","Chases",10,220,400,120,[button("Scène G>D",tour,10,40),button("Vague",vague,105,40),button("Alterne",gd,200,40),button("Stop chase",blk,295,40)]))
-vc.append(frame("SoloFrame","Ambiance salle",420,220,400,120,[button(n,f,10+k*95,40) for k,(n,f) in enumerate(ambsc)]))
-vc.append(frame("SoloFrame","PAR vers public",10,350,400,120,[button("Public flash",pubw,10,40)]+[button("Public "+n.lower(),f,105+k*95,40) for k,(n,f) in enumerate(pubc)]))
-vc.append(frame("SoloFrame","Effets",420,350,500,120,[button("Arc-en-ciel",fx_rainbow,10,40),button("Respiration",fx_breathe,105,40),button("Police",fx_police,200,40),button("Pétillant",fx_sparkle,295,40),button("Salle lente",fx_salle,390,40)]))
-vc.append(frame("Frame","Strobe",10,480,200,120,[button("STROBE",fx_strobe,10,40,bg="#ffe8251a")]))
-vc.append(frame("SoloFrame","FOH lekos",220,480,300,120,[button("FOH "+n,f,10+k*95,40) for k,(n,f) in enumerate(foh)]))
-vc.append(frame("Frame","Général",530,480,200,120,[button("STOP TOUT",None,10,40,act="StopAll",bg="#ffe8251a"),button("BLACKOUT",None,105,40,act="Blackout",bg="#ff333333")]))
-vc.append(slider("MOSFiATA",[(f,0) for f in MOSIDS],530,10))
-vc.append(slider("Salle",[(f,0) for f in UKIDS],610,10))
-vc.append(slider("FOH max 70%",[(LEK,c) for c in range(3)],690,10,hi=178))
+# rangée 1
+vc.append(frame("SoloFrame","Couleurs PAR scène",10,10,fw(5),198,btns(cb)))
+vc.append(frame("Frame","Général",10+fw(5)+10,10,fw(2),198,[
+    button("STROBE",fx_strobe,8,HD,w=2*PX-8,bg="#f4f4f4"),
+    button("STOP TOUT",None,8,HD+PY,act="StopAll",bg="#c1121f"),
+    button("BLACKOUT",None,8+PX,HD+PY,act="Blackout",bg="#0b0d11")]))
+nx=10+fw(5)+10+fw(2)+10
+vc.append(frame("Frame","Niveaux",nx,10,3*92+12,198,[
+    slider("MOSFiATA",[(f,0) for f in MOSIDS],6,HD-6,w=90,h=152),
+    slider("Salle",[(f,0) for f in UKIDS],6+92,HD-6,w=90,h=152),
+    slider("FOH max 70%",[(LEK,c) for c in range(3)],6+184,HD-6,hi=178,w=90,h=152,bg="#3a2f12")]))
+# rangée 2
+Y2=218; H2=HD+PY+8
+vc.append(frame("SoloFrame","Chases",10,Y2,fw(4),H2,btns([("Scène G>D",tour,"#2a6f97"),("Vague",vague,"#2a6f97"),("Alterne",gd,"#2a6f97"),("Stop chase",blk,"#4a5160")])))
+vc.append(frame("SoloFrame","Effets",10+fw(4)+10,Y2,fw(5),H2,btns([("Arc-en-ciel",fx_rainbow,"#7b2cbf"),("Respiration",fx_breathe,"#1f9d8a"),("Police",fx_police,"#b5179e"),("Pétillant",fx_sparkle,"#e09f1f"),("Salle lente",fx_salle,"#4361ee")])))
+# rangée 3
+Y3=Y2+H2+10
+vc.append(frame("SoloFrame","Ambiance salle",10,Y3,fw(4),H2,btns([(n,f,ambcol[n]) for n,f in ambsc])))
+vc.append(frame("SoloFrame","PAR vers public",10+fw(4)+10,Y3,fw(4),H2,btns([("Public flash",pubw,"#f2f2f2")]+[("Public "+n.lower(),f,pubcol[n]) for n,f in pubc])))
+vc.append(frame("SoloFrame","FOH lekos (max 70 %)",10+2*(fw(4)+10),Y3,fw(3),H2,btns([("FOH "+n,f,c) for (n,f),c in zip(foh,["#8a6d1a","#b08a1f","#d9a921"])])))
+VCW=10+2*(fw(4)+10)+fw(3)+10; VCH=Y3+H2+10
 with open(os.path.join(ROOT,"docs","streamdeck-ids.md"),"w",encoding="utf-8") as fh:
     fh.write("# IDs des widgets QLC+ pour le Stream Deck\n\nGénéré par scripts/build.py. Message WebSocket : `ID|255` (appui) puis `ID|0` (relâche). Slider : `ID|valeur` (0-255).\n\n| ID | Type | Nom |\n|---|---|---|\n")
     for i,t,n in WIDS: fh.write("| %d | %s | %s |\n"%(i,t,n))
-A(' <VirtualConsole>\n<Frame Caption="">\n'+APP%("None","Default")+"\n"+"\n".join(vc)+'\n</Frame>\n<Properties>\n <Size Width="1920" Height="1080"/>\n <GrandMaster ChannelMode="Intensity" ValueMode="Reduce" SliderMode="Normal"/>\n</Properties>\n </VirtualConsole>')
+A(' <VirtualConsole>\n<Frame Caption="">\n'+APP%("None","Default",qc("#11151b"),FONT)+"\n"+"\n".join(vc)+'\n</Frame>\n<Properties>\n <Size Width="%d" Height="%d"/>\n <GrandMaster ChannelMode="Intensity" ValueMode="Reduce" SliderMode="Normal"/>\n</Properties>\n </VirtualConsole>'%(VCW,VCH))
 A(' <SimpleDesk>\n  <Engine/>\n </SimpleDesk>\n</Workspace>\n')
 open(os.path.join(SHOW,"Show-PAR.qxw"),"w",encoding="utf-8").write("\n".join(X))

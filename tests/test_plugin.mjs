@@ -46,12 +46,13 @@ for (const [pos, a] of Object.entries(prof.Actions)) sendSD({ event: 'willAppear
 await sleep(2500);
 
 const lastImg = ctx => { const m = [...inbox].reverse().find(x => x.event === 'setImage' && x.context === ctx); return m ? decodeURIComponent(m.payload.image.split(',')[1]) : null; };
-const isOn = ctx => (lastImg(ctx) || '').includes('stroke="#fff"');
-const hasRedDot = ctx => (lastImg(ctx) || '').includes('r="11"');
+const isOn = ctx => (lastImg(ctx) || '').includes('data-on="1"');
+const hasRedDot = ctx => (lastImg(ctx) || '').includes('data-offline="1"');
 const keyOf = (n, v = 255) => ctxOf[n + '|' + v];
 check('chaque touche reçoit une image', Object.keys(settings).every(c => lastImg(c)));
 check('QLC+ joint : aucune touche avec le point rouge', Object.keys(settings).every(c => !hasRedDot(c)));
-check('titres envoyés (setTitle)', inbox.filter(m => m.event === 'setTitle').length >= 30, inbox.filter(m => m.event === 'setTitle').length);
+check('le nom est dessiné dans l\'image (pas de setTitle)', !inbox.some(m => m.event === 'setTitle'));
+check('chaque touche a un libellé et une icône', Object.values(settings).every(x => x.label && x.icon));
 check('aucune touche en alerte au départ', !inbox.some(m => m.event === 'showAlert'));
 check('toutes éteintes au départ', Object.keys(settings).every(c => settings[c].mode === 'valeur' || !isOn(c)));
 
@@ -104,6 +105,14 @@ await tap('BLACKOUT'); await sleep(300);
 check('BLACKOUT rappuyé : touche éteinte', !isOn(keyOf('BLACKOUT')));
 await tap('STOP TOUT'); await tap('MOSFiATA', 0); await sleep(3600); d = await dmx();
 check('fin : tout à 0', Object.values(d).every(v => v === 0), Object.entries(d).filter(([k, v]) => v));
+
+// ---- résolution par nom : un mauvais numéro dans le profil ne doit pas envoyer l'ordre à un autre bouton
+sendSD({ event: 'willAppear', context: 'nom', action: 'x', payload: { settings: { id: '9999', name: 'Rouge', mode: 'bouton', value: 255, color: '#e0201b', label: 'Rouge', icon: 'dot' } } }); await sleep(300);
+sendSD({ event: 'keyDown', context: 'nom', payload: { settings: { id: '9999', name: 'Rouge', mode: 'bouton' } } }); await sleep(200);
+sendSD({ event: 'keyUp', context: 'nom', payload: { settings: { id: '9999', name: 'Rouge', mode: 'bouton' } } }); await sleep(400); d = await dmx();
+check('mauvais numéro mais bon nom : le bouton « Rouge » est quand même activé', d[2] === 255, d[2]);
+sendSD({ event: 'keyDown', context: 'nom', payload: { settings: { id: '9999', name: 'Rouge', mode: 'bouton' } } }); await sleep(200);
+sendSD({ event: 'keyUp', context: 'nom', payload: { settings: { id: '9999', name: 'Rouge', mode: 'bouton' } } }); await sleep(400);
 
 // ---- touche sans widget -> alerte ; et alerte si QLC+ injoignable
 sendSD({ event: 'willAppear', context: 'vide', action: 'com.maskapar.qlc.button', payload: { settings: {} } }); await sleep(200);

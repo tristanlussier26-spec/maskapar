@@ -44,11 +44,20 @@ if ($qlc) {
   # -w = acces web (WebSocket port 9999, pour le Stream Deck) ; -p = mode Operate (les boutons de la Virtual Console marchent direct)
   Start-Process $qlc -ArgumentList @('-w', '-p', '-o', "`"$show`"")
   Write-Host '> Show ouvert en mode Operate (acces web actif pour le Stream Deck).' -ForegroundColor Green
-  Write-Host '  Premiere fois : onglet Inputs/Outputs -> coche ta sortie DMX (USB ou Art-Net).' -ForegroundColor Green
+  Write-Host '  Sortie DMX deja reglee : cable USB-DMX (DMX USB) + Art-Net. Verifie dans l''onglet Inputs/Outputs que ton adaptateur est coche.' -ForegroundColor Green
 } else {
   Write-Host '  QLC+ est pas installe sur ce PC.' -ForegroundColor Yellow
   Write-Host '  Installe QLC+ 4 (Windows) a partir de la page qui va s''ouvrir, puis relance la meme commande.' -ForegroundColor Yellow
   Start-Process 'https://www.qlcplus.org/download'
+}
+
+Write-Host '> Diagnostic adaptateur USB-DMX...' -ForegroundColor Cyan
+$usb = Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -like 'USB\VID_0403*' -or $_.FriendlyName -match 'FTDI|USB Serial|DMX' }
+if ($usb) {
+  $usb | ForEach-Object { Write-Host ("  trouve : {0}  [{1}]" -f $_.FriendlyName, $_.Status) -ForegroundColor Green }
+} else {
+  Write-Host '  Aucun adaptateur FTDI/USB-DMX detecte par Windows : branche le cable (essaie un autre port USB, sans hub).' -ForegroundColor Yellow
+  Write-Host '  Si le cable est branche : Gestionnaire de peripheriques -> verifie qu''il y a pas de point jaune (pilote FTDI manquant).' -ForegroundColor Yellow
 }
 
 Write-Host '> Stream Deck...' -ForegroundColor Cyan
